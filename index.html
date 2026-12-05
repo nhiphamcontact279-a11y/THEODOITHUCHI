@@ -259,7 +259,7 @@ dien luc binh chanh=0300951119-022</textarea></div></div>
 <div class="bar"><div id="usum" class="in" style="margin:0"></div><div><button class="o" id="urule">Áp lại quy tắc TK Nợ</button> <button class="o" id="uall">Chọn/bỏ tất cả</button> <button id="ux">Tải file Excel (mẫu phiếu chi tiền gửi)</button></div></div></div>
 <div id="newp"></div>
 </section>
-<section class="pg" id="pg-tm" hidden><div class="slot"></div><p class="s">Chỉ cần file doanh thu các điểm (không cần sao kê): tiền mặt = Doanh thu − Chuyển khoản ghi sẵn trong file, làm tròn lên ngàn nếu lẻ. Diễn giải: “Thu tiền dịch vụ internet ngày …”.</p><div class="bar"><span class="mut">Số chứng từ tiếp theo chỉnh ở <a href="#dulieu">Dữ liệu đầu vào</a>.</span><button data-run="tm">▶ Tạo kết quả</button></div><div class="outslot"></div></section>
+<section class="pg" id="pg-tm" hidden><div class="slot"></div><p class="s">Chỉ cần file doanh thu các điểm (không cần sao kê): tiền mặt = Doanh thu − Chuyển khoản ghi sẵn trong file. Diễn giải: “Thu tiền dịch vụ internet ngày …”.</p><div class="bar"><span class="mut">Số chứng từ tiếp theo chỉnh ở <a href="#dulieu">Dữ liệu đầu vào</a>.</span><button data-run="tm">▶ Tạo kết quả</button></div><div class="outslot"></div></section>
 <section class="pg" id="pg-pc" hidden><div class="slot"></div><p class="s">Lấy các dòng nộp tiền mặt vào tài khoản trong sao kê để lập phiếu chi tiền mặt.</p><div class="bar"><span class="mut">Số chứng từ tiếp theo chỉnh ở <a href="#dulieu">Dữ liệu đầu vào</a>.</span><button data-run="pc">▶ Tạo kết quả</button></div><div class="outslot"></div></section>
 <section class="pg" id="pg-bc" hidden><div class="slot"></div><p class="s">Tổng thu – chi từng ngày (cả công ty và theo điểm). Phía dưới có mục đối chiếu sao kê với sổ tiền gửi đã nhập. Phần đối chiếu chênh lệch bên dưới tự hiện sau khi chọn sao kê.</p><div class="bar"><span class="mut"></span><button data-run="bc">▶ Tạo kết quả</button></div><div class="outslot"></div><div id="rec"></div><div id="rcx"></div></section>
 
@@ -461,7 +461,7 @@ async function htRun(){const out=$('ht_out');out.innerHTML='';const msg=(t,c)=>{
     FILES.push(['Tổng hợp tiền gửi',[HS,...sumRows]],['Sao kê chưa hạch toán',[['Điểm','Thời gian','Loại','Số tiền','Diễn giải','Mã giao dịch'],...det]],['Sổ chưa thấy sao kê',[['Ngày','Loại','Số tiền','Số chứng từ','Mã đối tượng','Diễn giải'],...only]]);okTxt.push('tiền gửi: '+left.length+' dòng chưa hạch toán')}}
   // ---- tiền mặt ----
   if(dtF.length){const TM={};let noD=0;
-   for(const f of dtF){try{const dm=await loadDiem(f);for(const sh of dm.sheets)for(const[row,d]of dates(sh.xml)){const dt=cvc(sh.xml,'C',row),dc=cvc(sh.xml,'D',row);if(dt>0){const x=dt-(dc||0);TM[d]=(TM[d]||0)+(x>0?Math.ceil(x/1000)*1000:x);if(dc==null)noD++}}}catch(e){msg('Không đọc được '+f.name,'w')}}
+   for(const f of dtF){try{const dm=await loadDiem(f);for(const sh of dm.sheets)for(const[row,d]of dates(sh.xml)){const dt=cvc(sh.xml,'C',row),dc=cvc(sh.xml,'D',row);if(dt>0){TM[d]=(TM[d]||0)+dt-(dc||0);if(dc==null)noD++}}}catch(e){msg('Không đọc được '+f.name,'w')}}
    if(!QM.length)msg('Không thấy sổ quỹ tiền mặt trong các file đã chọn nên không so được tiền mặt.','w');
    else{const SQ={};for(const q of QM){if(!(q.th>0)||!/thu tien dich vu|doanh thu/.test(nm(q.dg)))continue;const m=q.dg.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/),d=m?Date.UTC(+m[3],+m[2]-1,+m[1]):q.d;SQ[d]=(SQ[d]||0)+q.th}
     const ds=Object.keys(TM).map(Number).sort((a,b)=>a-b),rows=ds.map(d=>{const a=TM[d],b=SQ[d]||0,df=a-b;return[fd(d),Math.round(a),Math.round(b),Math.round(df),!b?'Chưa hạch toán':Math.abs(df)<=1?'Khớp':df>0?'Sổ ghi thiếu':'Sổ ghi nhiều hơn']});
@@ -536,7 +536,7 @@ $('go').onclick=async()=>{const out=$('out');out.innerHTML='';RESULT=null;const 
      const ds=[...new Set(Object.keys(V).map(k=>+k.split('|')[1]))].sort((a,b)=>a-b);
      for(const d of ds){let so=null;for(const ky of ORDER){const tm=V[ky+'|'+d];if(!(tm>0.5))continue;const ma=NP.hdma(ky),hd=HD[ma+'|'+d];if(!so)so=PRE.PT+String(NUM.PT++).padStart(5,'0');
       const dg='Thu tiền dịch vụ internet ngày '+fd(d);
-      L.push([fd(d),fd(d),so,'','','Thu khác',dg,dg,1111,131,Math.ceil(Math.round(tm)/1000)*1000,ma,''])}}
+      L.push([fd(d),fd(d),so,'','','Thu khác',dg,dg,1111,131,Math.round(tm),ma,''])}}
      if(noD)say(noD+' ngày trong file doanh thu chưa có số Chuyển khoản (cột D trống) nên tiền mặt lấy bằng cả Doanh thu.','w');     if(!L.length)say('Không có ngày nào có tiền mặt trong file doanh thu đã chọn.','w');
      zip.file('3_PHIEU_THU_TIEN_MAT.xlsx',await fill(tp.tm,L));show('Phiếu thu tiền mặt',TPL.tm[3],L);say('Phiếu thu tiền mặt (chỉ từ file doanh thu): '+new Set(L.map(r=>r[2])).size+' phiếu, '+L.length+' dòng, '+money(L.reduce((q,r)=>q+r[10],0))+' đ.','ok')}}
     if(pc_){if(!tp.pc)say('Mục “Phiếu chi tiền mặt” cần file mẫu phiếu chi (tên có chữ “chi”, không có “gui”).','w');else{const a=[];for(const s of sts)s.rows.forEach((t,i)=>{if(kind(t)==='TM')a.push({d:Math.min(Math.max(dayOf(t.req),s.tu),s.den),s:s.so,t,i})});a.sort((x,y)=>x.d-y.d||x.s.localeCompare(y.s)||x.i-y.i);
@@ -853,10 +853,10 @@ function buildBK(sts,invs,from,to){const sales={},pst={},wc={};for(const s of st
  const prev={},out=[];for(const v of invs.slice().sort((a,b)=>a.d-b.d||a.so-b.so)){const ky=KYOF[v.ma];if(!ky||!sales[ky]||v.d<pst[ky][1])continue;const end=NP.win(ky,v.d,GIO)[1];let a=prev[ky]!=null?prev[ky]:Math.max(NP.win(ky,v.d,GIO)[0],pst[ky][0]);prev[ky]=end;if(v.d<from||v.d>to)continue;
   let ck=sales[ky].filter(t=>t.req>=a&&t.req<end),cks=ck.reduce((x,t)=>x+t.credit,0),fix='',cks0=cks,wst=a,wen=end;
   if(v.fck!=null&&Math.abs(cks-v.fck)>1){if(new Date(v.d+864e5).getUTCMonth()!==new Date(v.d).getUTCMonth()&&v.fck>cks)fix='carry';else{const al=findWin(sales[ky],a,end,v.fck);if(al){ck=al.rows;cks=v.fck;fix='win';wst=al.st;wen=al.en}else fix='nofind'}}
-  const tm0=v.tien-cks,tm=tm0>0?Math.ceil(tm0/1000)*1000:tm0,r=rng(v.so),rows=ck.map(t=>({t:t.req,k:'CK',amt:t.credit,ref:t.ref}));
+  const tm=v.tien-cks,r=rng(v.so),rows=ck.map(t=>({t:t.req,k:'CK',amt:t.credit,ref:t.ref}));
   const lines=tm>0?splitTM(tm,r,wc):[];for(const amt of lines){let tt=ck.length?ck[Math.floor(r()*ck.length)].req+Math.round((r()*4800-2400))*1000:a+Math.floor(r()*(end-a));tt=Math.round(Math.min(Math.max(tt,a+1000),end-1000)/1000)*1000;rows.push({t:tt,k:'TM',amt,ref:''})}
-  const nuoc0=v.nuoc||0,nuoc=nuoc0>0?Math.ceil(nuoc0/1000)*1000:0;if(nuoc>0){let tt=a+Math.floor(r()*(end-a));tt=Math.round(Math.min(Math.max(tt,a+1000),end-1000)/1000)*1000;rows.push({t:tt,k:'TM',amt:nuoc,ref:'',nuoc:1})}
-  rows.sort((x,y)=>x.t-y.t||(x.k<y.k?-1:1));out.push({ky,kv:KVOF[ky],d:v.d,st:wst,en:wen,fix,fck:v.fck,cks0,so:v.so,tien:(tm0>0?cks+tm:v.tien)+nuoc,lt:(tm0>0?tm-tm0:0)+(nuoc-nuoc0),ck:cks,tm,nck:ck.length,ntm:lines.length,rows,note:tm<0?'CK theo sao kê lớn hơn số tiền hóa đơn - cần kiểm tra':''})}return out}
+  const nuoc=v.nuoc||0;if(nuoc>0){let tt=a+Math.floor(r()*(end-a));tt=Math.round(Math.min(Math.max(tt,a+1000),end-1000)/1000)*1000;rows.push({t:tt,k:'TM',amt:nuoc,ref:'',nuoc:1})}
+  rows.sort((x,y)=>x.t-y.t||(x.k<y.k?-1:1));out.push({ky,kv:KVOF[ky],d:v.d,st:wst,en:wen,fix,fck:v.fck,cks0,so:v.so,tien:v.tien+nuoc,ck:cks,tm,nck:ck.length,ntm:lines.length,rows,note:tm<0?'CK theo sao kê lớn hơn số tiền hóa đơn - cần kiểm tra':''})}return out}
 const HEAD=['STT','Khu vực','Điểm','Ngày hóa đơn','Số hóa đơn','Diễn giải','Hình thức TT','Số tiền (VNĐ)','Lũy kế','Tổng theo hóa đơn'];
 function flat(bks){const o=[];for(const b of bks){let cum=0;b.rows.forEach((r,i)=>{cum+=r.amt;const last=i===b.rows.length-1;o.push({kv:b.kv,ky:b.ky,d:b.d,so:b.so,t:r.t,k:r.k,amt:r.amt,cum,last,tien:last?b.tien:null,ref:r.ref,nuoc:r.nuoc,bad:b.fix==='nofind'})})}return o}
 const row=(l,i)=>[i+1,l.kv,l.ky,fd(l.d),String(l.so).padStart(8,'0'),(l.nuoc?'Doanh thu từ việc bán nước':PC.dg+' - '+(l.k==='CK'?'chuyển khoản':'tiền mặt')),l.k,l.amt,l.cum,l.tien];
@@ -895,8 +895,6 @@ async function gen(){$('bk_out').innerHTML='';const f=$('d1').value&&pdt($('d1')
    syn=!all.length}
   else{invs=Object.values(inv);if(!invs.length)throw new Error('Cần báo cáo doanh thu các điểm (hoặc danh sách hóa đơn) để biết doanh thu từng ngày. Chọn ở trang Dữ liệu đầu vào.')}
   INVS=buildBK(sts,invs,f,t);
-  {const L=INVS.filter(b=>b.lt>0);if(L.length){const sum=L.reduce((x,b)=>x+b.lt,0);say('Tiền mặt lẻ đã làm tròn lên ngàn: '+L.length+' hóa đơn, tổng chênh +'+money(sum)+' đ. Tổng của các bảng kê này lớn hơn số hóa đơn đúng phần chênh làm tròn.','ok');
-   const d=document.createElement('details');d.className='card wrap';d.innerHTML='<summary><b>Hóa đơn có tiền mặt làm tròn</b> <span class="mut">('+L.length+' dòng)</span></summary><table class="l"><tr><th>Điểm</th><th>Ngày</th><th>Số hóa đơn</th><th>Tiền hóa đơn (đ)</th><th>Tổng bảng kê (đ)</th><th>Chênh làm tròn (đ)</th></tr>'+L.slice(0,200).map(b=>'<tr><td>'+esc(b.ky)+'</td><td>'+esc(fd(b.d))+'</td><td>'+esc(String(b.so).padStart(8,'0'))+'</td><td class="n">'+money(b.tien-b.lt)+'</td><td class="n">'+money(b.tien)+'</td><td class="n">+'+money(b.lt)+'</td></tr>').join('')+'</table>';$('bk_out').appendChild(d)}}
   {const fx=INVS.filter(b=>b.fix);if(fx.length){const nW=fx.filter(b=>b.fix==='win').length,nC=fx.filter(b=>b.fix==='carry').length,nF=fx.filter(b=>b.fix==='nofind').length,
     lb={win:'Đổi khung giờ cho khớp số trên file',carry:'Cuối tháng: phần chênh tính vào đầu tháng sau',nofind:'KHÔNG TÌM ĐƯỢC khung giờ khớp (giữ khung mặc định)'},
     rws=fx.slice().sort((x,y)=>(y.fix==='nofind')-(x.fix==='nofind')||x.d-y.d).map(b=>[b.fix,lb[b.fix],b.ky,fd(b.d),b.fck,b.cks0,b.fix==='win'?fdh2(b.st)+' → '+fdh2(b.en):b.fix==='carry'?'chênh '+money(b.fck-b.cks0)+' đ':'']);
