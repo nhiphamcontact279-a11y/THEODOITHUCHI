@@ -400,7 +400,7 @@ const dayOf=t=>Math.floor(t/DAY)*DAY,pad=n=>String(n).padStart(2,'0');
 const fd=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
 const fdh=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+' '+pad(d.getUTCHours())+':00'};
 const money=n=>Math.round(n).toLocaleString('vi-VN'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function kind(t){const d=nm(t.desc);if(t.credit>0){if(d.includes('chuyen noi bo'))return'NBV';if(d.startsWith('tra lai so du'))return'LAI';if(d.includes('nop tien')||d.includes('noptm'))return'TM';return'BL'}if(t.debit>0)return d.includes('chuyen noi bo')?'NBR':'CHI';return t.fee+t.vat>0?'CHI':'X'}
+function kind(t){const d=nm(t.desc);if(t.credit>0){if(d.includes('chuyen noi bo'))return'NBV';if(d.startsWith('tra lai so du'))return'LAI';if(d.includes('nop tien')||d.includes('noptm'))return'TM';if(/hoan tra|ck nham|chuyen nham|hoan tien/.test(d))return'KHAC';if(t.credit>=5e6)return'LON';return'BL'}if(t.debit>0)return d.includes('chuyen noi bo')?'NBR':'CHI';return t.fee+t.vat>0?'CHI':'X'}
 async function readSt(f){const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const nmS=wb.SheetNames.find(n=>n.trim().toLowerCase()==='txn enquiry');if(!nmS)return null;
  const R=XLSX.utils.sheet_to_json(wb.Sheets[nmS],{header:1,raw:true,defval:null});let so='',tu=null,den=null,go=false;const rows=[];
  for(const r of R){if(!go){const a=String(r[0]||''),l=String(r[3]||'');if(a.includes('Account number'))so=String(r[1]).trim();if(l.includes('From')&&l.includes('To')){const m=l.match(/\d{4}-\d{2}-\d{2}/g);if(m&&m.length==2){tu=pdt(m[0]);den=pdt(m[1])}}if(a.includes('Requesting date'))go=true;continue}
@@ -548,8 +548,8 @@ $('go').onclick=async()=>{const out=$('out');out.innerHTML='';RESULT=null;const 
    const NUM={},PRE={};for(const l of $('nums').value.split('\n')){const p=l.trim().split('|');if(p.length>=3){PRE[p[0].trim()]=p[1].trim();NUM[p[0].trim()]=+p[2]}}if(!(NUM.CTNB>0))NUM.CTNB=24;if(!(NUM.PT>0))NUM.PT=573;if(!(NUM.PC>0))NUM.PC=42;if(!(NUM.HD>0))NUM.HD=728;PRE.PT=PRE.PT||'PT';PRE.PC=PRE.PC||'PC';PRE.HD=PRE.HD||'HD';
    if(thu_){if(!tp.thu)say('Mục “Phiếu thu tiền gửi” cần file mẫu có chữ “thu” và “gui” trong tên.','w');else{const L=[],LON=5000000;let nLon=0;
     for(const s of sts){if(!PRE[s.so]){say('Chưa có tiền tố số chứng từ của TK '+s.so+' nên bỏ qua.','w');continue}const ma=NP.hdma(s.ky);
-     const a=s.rows.map((t,i)=>({t,i,k:kind(t)})).filter(x=>x.k==='BL'||x.k==='LAI').sort((x,y)=>x.t.req-y.t.req||y.i-x.i);
-     for(const x of a){const d=dayOf(x.t.req)||x.t.date,lai=x.k==='LAI',lon=!lai&&x.t.credit>=LON,m=lai?'0100230800':ma,kd=(ACC[s.so]||[s.ky||s.so])[0],
+     const a=s.rows.map((t,i)=>({t,i,k:kind(t)})).filter(x=>x.k==='BL'||x.k==='LAI'||x.k==='LON'||x.k==='KHAC').sort((x,y)=>x.t.req-y.t.req||y.i-x.i);
+     for(const x of a){const d=dayOf(x.t.req)||x.t.date,lai=x.k==='LAI',lon=!lai&&(x.k==='LON'||x.k==='KHAC'||x.t.credit>=LON),m=lai?'0100230800':ma,kd=(ACC[s.so]||[s.ky||s.so])[0],
       dg=lai?'Thu lãi tiền gửi T'+pad(new Date(d).getUTCMonth()+1)+'.'+new Date(d).getUTCFullYear()+' – '+kd
         :lon?'[KIỂM TRA] Tiền vào lớn '+money(x.t.credit)+' – '+kd+' – '+String(x.t.desc).replace(/\s+/g,' ').trim().slice(0,80)
         :'Thu tiền Bán cho người tiêu dùng';
@@ -836,7 +836,7 @@ const dayOf=t=>Math.floor(t/DAY)*DAY,pad=n=>String(n).padStart(2,'0');
 const fd=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
 const fdh=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+' '+pad(d.getUTCHours())+':00'};
 const money=n=>Math.round(n).toLocaleString('vi-VN'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function kind(t){const d=nm(t.desc);if(t.credit>0){if(d.includes('chuyen noi bo'))return'NBV';if(d.startsWith('tra lai so du'))return'LAI';if(d.includes('nop tien')||d.includes('noptm'))return'TM';return'BL'}if(t.debit>0)return d.includes('chuyen noi bo')?'NBR':'CHI';return t.fee+t.vat>0?'CHI':'X'}
+function kind(t){const d=nm(t.desc);if(t.credit>0){if(d.includes('chuyen noi bo'))return'NBV';if(d.startsWith('tra lai so du'))return'LAI';if(d.includes('nop tien')||d.includes('noptm'))return'TM';if(/hoan tra|ck nham|chuyen nham|hoan tien/.test(d))return'KHAC';if(t.credit>=5e6)return'LON';return'BL'}if(t.debit>0)return d.includes('chuyen noi bo')?'NBR':'CHI';return t.fee+t.vat>0?'CHI':'X'}
 async function readSt(f){const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const nmS=wb.SheetNames.find(n=>n.trim().toLowerCase()==='txn enquiry');if(!nmS)return null;
  const R=XLSX.utils.sheet_to_json(wb.Sheets[nmS],{header:1,raw:true,defval:null});let so='',tu=null,den=null,go=false;const rows=[];
  for(const r of R){if(!go){const a=String(r[0]||''),l=String(r[3]||'');if(a.includes('Account number'))so=String(r[1]).trim();if(l.includes('From')&&l.includes('To')){const m=l.match(/\d{4}-\d{2}-\d{2}/g);if(m&&m.length==2){tu=pdt(m[0]);den=pdt(m[1])}}if(a.includes('Requesting date'))go=true;continue}
@@ -882,7 +882,12 @@ async function save(kind,f){if(!DB||!AS)throw new Error('Chưa bật lưu trữ'
 async function fileOf(i){const t=await (await fetch('/_blob/'+i.asset)).text();return new File([unb64(t)],i.name)}
 async function dl1(i){const f=await fileOf(i);out1(f,f.name)}
 async function out1(blob,fn){if(DL){try{await DL.save({filename:fn,data:blob})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}}
-async function readInv(f){const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),m={};for(const n of wb.SheetNames){const R=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null}),h=R.findIndex(r=>{const c=r.map(nm);return c.includes('so hoa don')&&c.includes('ma khach hang')});if(h<0)continue;const c=R[h].map(nm),i=k=>c.indexOf(k);
+async function readInv(f){const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),m={};for(const n of wb.SheetNames){const R=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});
+ {const h2=R.findIndex(r=>{const c=r.map(nm);return c.includes('so hoa don')&&c.includes('ngay hoa don')&&c.some(x=>x.startsWith('doanh so ban'))&&!c.includes('ma khach hang')});
+  if(h2>=0){const c=R[h2].map(nm),i=k=>c.indexOf(k),iDs=c.findIndex(x=>x.startsWith('doanh so ban')),iT=c.indexOf('thue gtgt');
+   for(const r of R.slice(h2+1)){const d=pdt(r[i('ngay hoa don')]),so=+String(r[i('so hoa don')]||'').replace(/\D/g,'');if(d==null||!so)continue;const k='?'+so+'|'+dayOf(d);m[k]={ma:'',d:dayOf(d),so,tien:Math.round(num(r[iDs])+(iT>=0?num(r[iT]):0)),kh:String(r[i('ky hieu hd')]||'')}}
+   continue}}
+ const h=R.findIndex(r=>{const c=r.map(nm);return c.includes('so hoa don')&&c.includes('ma khach hang')});if(h<0)continue;const c=R[h].map(nm),i=k=>c.indexOf(k);
  for(const r of R.slice(h+1)){const d=pdt(r[i('ngay hach toan')]),so=+String(r[i('so hoa don')]||'').replace(/\D/g,''),ma=String(r[i('ma khach hang')]||'').trim();if(d==null||!so||!ma)continue;const k=ma+'|'+dayOf(d),e=m[k]??={ma,d:dayOf(d),so,tien:0};e.tien+=num(r[i('tong tien thanh toan')]);e.so=Math.min(e.so,so)}}return Object.values(m)}
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const STD=[20000,30000,40000,50000,60000,70000,80000,100000,150000,200000,300000,500000];
@@ -912,10 +917,18 @@ async function gen(){$('bk_out').innerHTML='';const f=$('d1').value&&pdt($('d1')
   const sts=[],seen=new Set(),addSt=async fl=>{const s=await readSt(fl);if(!s)return;const q=s.so+'|'+s.tu+'|'+s.den;if(seen.has(q))return;seen.add(q);sts.push(s)};
   for(const fl of [...$('st').files])await addSt(fl);for(const i of kSk)await addSt(await fileOf(i));
   if(!sts.length)throw new Error('Chưa có sao kê. Chọn sao kê ở trang Dữ liệu đầu vào (có thể nhiều tháng) hoặc tải vào kho lưu trữ.');
-  const inv={};for(const fl of [...$('hd').files])for(const v of await readInv(fl))inv[v.ma+'|'+v.d]=v;for(const i of kHd)for(const v of await readInv(await fileOf(i)))inv[v.ma+'|'+v.d]=v;
+  const inv={},ik=v=>(v.ma||('?'+v.so))+'|'+v.d;for(const fl of [...$('hd').files])for(const v of await readInv(fl))inv[ik(v)]=v;for(const i of kHd)for(const v of await readInv(await fileOf(i)))inv[ik(v)]=v;
   const DTM={},DCK={},COV=new Set(),cD=(x,r)=>{const m=x.match(new RegExp('<c r="D'+r+'"[^>]*>(?:<f[^>]*>[^<]*</f>|<f[^>]*/>)?<v>([^<]*)</v>'));return m&&m[1]!==''?+m[1]:null},cC=(x,r)=>{const m=x.match(new RegExp('<c r="C'+r+'"[^>]*>(?:<f[^>]*>[^<]*</f>|<f[^>]*/>)?<v>([^<]*)</v>'));return m?+m[1]||0:0},rd=async fl=>{const dm=await loadDiem(fl);for(const sh of dm.sh)for(const[row,d]of[...dts(sh.xml)]){COV.add(sh.ky+'|'+d);const v=cC(sh.xml,row);if(v>0){DTM[sh.ky+'|'+d]=v;const dd=cD(sh.xml,row);if(dd!=null)DCK[sh.ky+'|'+d]=dd}}};
   for(const fl of [...$('dt').files])try{await rd(fl)}catch(e){say('Không đọc được báo cáo điểm '+fl.name,'w')}for(const i of kDt)try{await rd(await fileOf(i))}catch(e){}
   const MAOF={};for(const[m,k]of Object.entries(KYOF))MAOF[k]??=m;let invs=[],syn=false;
+  {const dDT=new Set(Object.keys(DTM).map(k=>+k.split('|')[1])),unk=Object.values(inv).filter(v=>!v.ma&&dDT.has(v.d));for(const k of Object.keys(inv))if(k.startsWith('?')&&!dDT.has(inv[k].d))delete inv[k];if(unk.length&&Object.keys(DTM).length){const byDay={},posCnt={};unk.forEach(v=>(byDay[v.d]??=[]).push(v));
+    for(const d in byDay){const L=byDay[d].sort((a,b)=>a.so-b.so),cand=Object.keys(DTM).filter(k=>+k.split('|')[1]===+d),uk=new Set();
+     L.forEach((v,i)=>{const m=cand.filter(k=>!uk.has(k)&&Math.abs(DTM[k]-v.tien)<=1);if(m.length===1){uk.add(m[0]);const ky=m[0].split('|')[0];v.ma=MAOF[ky];const pc=posCnt[i]??={};pc[ky]=(pc[ky]||0)+1}})}
+    const posKy={};for(const i in posCnt)posKy[i]=Object.entries(posCnt[i]).sort((a,b)=>b[1]-a[1])[0][0];let nPos=0,nNo=0;const bad=[];
+    for(const d in byDay){const L=byDay[d],taken=new Set(L.filter(v=>v.ma).map(v=>v.ma));L.forEach((v,i)=>{if(v.ma)return;const ky=posKy[i];if(ky&&MAOF[ky]&&!taken.has(MAOF[ky])){v.ma=MAOF[ky];taken.add(v.ma);nPos++;if(Math.abs(v.tien-(DTM[ky+'|'+d]??0))>1)bad.push([ky,fd(+d),v.so,v.tien,DTM[ky+'|'+d]??0])}else nNo++})}
+    for(const k of Object.keys(inv))if(k.startsWith('?')){const v=inv[k];delete inv[k];if(v.ma)inv[v.ma+'|'+v.d]=v}
+    say('Danh sách hóa đơn dạng “Bảng kê bán ra” không có mã điểm: đã gán '+(unk.length-nPos-nNo)+' hóa đơn theo số tiền khớp báo cáo điểm'+(nPos?', '+nPos+' hóa đơn theo thứ tự xuất trong ngày'+(bad.length?' ('+bad.length+' hóa đơn số tiền KHÔNG khớp báo cáo điểm – xem bảng bên dưới)':' (trùng số tiền giữa các điểm)'):'')+(nNo?', '+nNo+' hóa đơn không gán được điểm':'')+'.',bad.length||nNo?'w':'ok');
+    if(bad.length){const dd=document.createElement('details');dd.className='card wrap';dd.open=true;dd.innerHTML='<summary><b>⚠ Hóa đơn có số tiền khác báo cáo điểm</b> <span class="mut">('+bad.length+' dòng)</span></summary><table class="l"><tr><th>Điểm (đoán theo thứ tự)</th><th>Ngày</th><th>Số hóa đơn</th><th>Tiền hóa đơn</th><th>Doanh thu báo cáo điểm</th><th>Chênh lệch</th></tr>'+bad.map(r=>'<tr class="bad"><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+String(r[2]).padStart(8,'0')+'</td><td class="n">'+money(r[3])+'</td><td class="n">'+money(r[4])+'</td><td class="n">'+money(r[3]-r[4])+'</td></tr>').join('')+'</table>';$('bk_out').appendChild(dd)}}}
   if(Object.keys(DTM).length){
    const pair=new Map(),NU=new Map(),N={same:0,bu:[],lech:[],none:[],extra:[],nuoc:[]},eq=(x,y)=>Math.abs(x-y)<=1,all=Object.values(inv),inR=d=>d>=f&&d<=t;
    for(const ky of Object.keys(MAOF)){const ma=MAOF[ky],Dd=Object.keys(DTM).filter(k=>k.split('|')[0]===ky).map(k=>({k,d:+k.split('|')[1],tien:DTM[k]})).sort((x,y)=>x.d-y.d),Ii=all.filter(v=>v.ma===ma).sort((x,y)=>x.d-y.d),used=new Set(),r1=[],r2=[];
