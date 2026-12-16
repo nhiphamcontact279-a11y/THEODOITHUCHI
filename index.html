@@ -226,6 +226,69 @@ html,body{color:var(--fg);background-color:#fff}
 :root[data-theme="hiendai"] .top .wish{color:#fff}
 :root[data-gon="1"] .top .wish{font-size:15px}
 @media (max-width:760px){.top .wish{display:none}}
+
+#rn_card #rn h2{display:none}#rn_card #rn .card{box-shadow:none!important;border:0!important;padding:6px 0 0!important;margin:0!important;background:transparent!important}
+#dock .zones{gap:14px!important}
+#dock .zones .grp h3{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 14%,var(--card)),transparent);font-size:15px}
+#dock .zones .grp h3 small{font-weight:400;color:var(--mut)}
+#dock .zones label.f{--c:#2563eb;position:relative;border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line))!important;border-left:6px solid var(--c)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,var(--card)) 0%,var(--card) 75%)!important;border-radius:14px!important;padding:14px 16px 12px!important;transform:none;transition:transform .15s,box-shadow .15s!important;box-shadow:0 2px 10px color-mix(in srgb,var(--c) 12%,transparent)}
+#dock .zones label.f:hover{transform:translateY(-2px)!important;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 22%,transparent)!important;border-color:var(--c)!important}
+#dock .zones label.f b{color:var(--c)!important;font-size:15px;margin-bottom:3px}
+#dock .zones label.f .fs{color:var(--mut)!important}
+#dock .zones label.f::after{display:block!important;content:"⬆ Bấm để chọn hoặc kéo thả file vào đây";color:var(--c)!important;font-size:12px;font-weight:600;margin-top:6px;opacity:.85}
+#dock .zones label.f[data-k="st"]{--c:#2563eb}#dock .zones label.f[data-k="dt"]{--c:#16a34a}#dock .zones label.f[data-k="hd"]{--c:#7c3aed}
+#dock .zones label.f[data-k="fv"]{--c:#0e7490}#dock .zones label.f[data-k="pt"]{--c:#c2410c}#dock .zones label.f[data-k="cn"]{--c:#be123c}#dock .zones label.f[data-k="fe"]{--c:#475569}
+#dock .zones label.f.ok{border-left-color:#16a34a!important;background:linear-gradient(135deg,color-mix(in srgb,#16a34a 13%,var(--card)) 0%,var(--card) 75%)!important}
+#dock .zones label.f.ok::before{content:"✓ Đã chọn";position:absolute;top:10px;right:12px;background:#16a34a;color:#fff;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+#dock .zones label.f.ok .fs{color:#15803d!important;font-weight:700}
+#dock .zones label.f.ok::after{content:"Bấm để đổi file khác"}
+#dock .zones label.f.ok{padding-right:100px!important}
+#dock p[data-k="gio"]{margin-top:10px!important;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));line-height:1.7}
+#dock #info{margin-top:10px!important}
+:root[data-theme="toi"] #dock .zones label.f b,:root[data-theme="toi"] #dock .zones label.f::after{color:color-mix(in srgb,var(--c) 50%,#fff)!important}
+:root[data-theme="toi"] #dock .zones label.f.ok .fs{color:#4ade80!important}
+:root[data-gon="1"] #dock .zones label.f{padding:9px 12px 8px!important}:root[data-gon="1"] #dock .zones label.f::after{display:none!important}
+
+#pg-bk .tabs{display:flex;gap:8px;border-bottom:2px solid color-mix(in srgb,var(--acc) 30%,var(--line))!important;margin-bottom:14px}
+#pg-bk .tabs button{background:var(--card)!important;color:var(--acc)!important;border:1.5px solid color-mix(in srgb,var(--acc) 30%,var(--line))!important;border-bottom:0!important;border-radius:12px 12px 0 0!important;box-shadow:none!important;padding:10px 18px!important;font-weight:700}
+#pg-bk .tabs button:hover{background:color-mix(in srgb,var(--acc) 10%,var(--card))!important}
+#pg-bk .tabs button.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+#kvb{display:flex!important;gap:8px!important;justify-content:flex-start!important;flex-wrap:wrap}
+#kvb button,#pg-bk button.alt{background:var(--card)!important;color:var(--acc)!important;border:1.5px solid color-mix(in srgb,var(--acc) 40%,var(--line))!important;box-shadow:none!important;border-radius:999px!important;padding:7px 16px!important;font-weight:700}
+#kvb button:hover,#pg-bk button.alt:hover{background:color-mix(in srgb,var(--acc) 12%,var(--card))!important}
+#kvb button.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+
+#dock .zones .fz{--c:#2563eb;grid-column:auto;align-self:start;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,var(--card)),var(--card) 80%);border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));box-shadow:0 2px 10px color-mix(in srgb,var(--c) 10%,transparent);transition:box-shadow .15s,transform .15s}
+#dock .zones .fz:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 22%,transparent)}
+#dock .zones .fz[open]{grid-column:1/-1;transform:none}
+#dock .zones .fz>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800;font-size:15.5px;color:var(--c)}
+#dock .zones .fz>summary::-webkit-details-marker{display:none}
+#dock .zones .fz>summary .ic{font-size:20px}
+#dock .zones .fz>summary .nm{flex:1}
+#dock .zones .fz>summary .cnt{min-width:40px;height:40px;padding:0 10px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent);font-variant-numeric:tabular-nums}
+#dock .zones .fz>summary .cnt.z{background:color-mix(in srgb,var(--mut) 25%,var(--card));color:var(--mut);box-shadow:none}
+#dock .zones .fz>summary .ar{font-size:12px;color:var(--mut);transition:transform .15s}
+#dock .zones .fz[open]>summary .ar{transform:rotate(180deg)}
+#dock .zones .fz .bd{padding:0 14px 14px}
+#dock .zones .fz .bd label.f{margin:0!important}
+#dock .zones .fz ul.fl{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+#dock .zones .fz ul.fl li{font-size:12.5px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,var(--card));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));color:var(--fg)}
+:root[data-theme="toi"] #dock .zones .fz>summary{color:color-mix(in srgb,var(--c) 50%,#fff)}
+#dock .zones .fz[data-k="st"]{--c:#2563eb}#dock .zones .fz[data-k="dt"]{--c:#16a34a}#dock .zones .fz[data-k="hd"]{--c:#7c3aed}#dock .zones .fz[data-k="fv"]{--c:#0e7490}#dock .zones .fz[data-k="pt"]{--c:#c2410c}#dock .zones .fz[data-k="cn"]{--c:#be123c}#dock .zones .fz[data-k="fe"]{--c:#475569}
+
+#bk_src .srcx{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+#bk_src .sx{padding:5px 12px;border-radius:999px;font-weight:600;font-size:13.5px;border:1.5px solid var(--line);background:var(--card)}
+#bk_src .sx b{display:inline-block;min-width:22px;text-align:center;padding:0 6px;border-radius:8px;color:#fff;background:#16a34a;margin-left:4px}
+#bk_src .sx.ok{border-color:#86efac;background:color-mix(in srgb,#16a34a 8%,var(--card))}
+#bk_src .sx.bad{border-color:#fca5a5;background:color-mix(in srgb,#dc2626 8%,var(--card));color:#b91c1c}
+#bk_src .sx.bad b{background:#dc2626}
+.bkwarn{border:1.5px solid #f59e0b!important;background:color-mix(in srgb,#f59e0b 10%,var(--card))!important}
+.bkwarn h2{color:#b45309!important}.bkwarn ul{margin:6px 0 0 18px;padding:0}.bkwarn li{margin:4px 0}
+:root[data-theme="toi"] .bkwarn h2{color:#fcd34d!important}
+
+#dock .kq{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#16a34a 9%,var(--card));border:1px solid color-mix(in srgb,#16a34a 30%,var(--line));font-size:13.5px;cursor:pointer}
+.npToast{position:fixed;right:20px;bottom:20px;z-index:9999;max-width:440px;padding:12px 16px;border-radius:14px;background:#14532d;color:#fff;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:npT .25s ease-out}
+.npToast.w{background:#92400e}@keyframes npT{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 @media print{.daybar{display:none}}
 </style><style id="themes">
 /* ===== Bộ giao diện (chọn ở thanh bên) ===== */
@@ -307,7 +370,7 @@ html,body{color:var(--fg);background-color:#fff}
 <main class="main"><div class="top"><div><b id="tt"></b><span id="ts"></span></div><div class="wish" id="wish"></div></div><div class="daybar" id="daybar"></div>
 
 <section class="pg" id="pg-home"><div class="slot"></div><div class="hd2"><i>✦</i>Chọn mục cần sử dụng</div><div class="tiles"><a class="tile p" href="#dulieu"><div class="ic">📂</div><div><h3>Dữ liệu đầu vào</h3><p>Chọn thư mục hoặc file sao kê,<br>doanh thu, sổ AMIS một lần.</p></div><span class="go">→</span></a><a class="tile p" href="#sk"><div class="ic">📈</div><div><h3>Chuyển khoản theo ca</h3><p>Tính chuyển khoản từng ca theo giờ chốt,<br>Điền sẵn vào file doanh thu điểm.</p></div><span class="go">→</span></a><a class="tile b" href="#tg"><div class="ic">🏦</div><div><h3>Thu tiền gửi</h3><p>Lập phiếu thu tiền gửi từ sao kê,<br>Tự đánh số theo từng tài khoản.</p></div><span class="go">→</span></a><a class="tile p" href="#nb"><div class="ic">🔁</div><div><h3>Chuyển khoản nội bộ</h3><p>Tự nhận diện lệnh chuyển nội bộ,<br>Đối chiếu sao kê, Xuất phiếu chuyển tiền nội bộ.</p></div><span class="go">→</span></a><a class="tile b" href="#unc"><div class="ic">📤</div><div><h3>Phiếu chi tiền gửi (UNC)</h3><p>Gộp lương, phí ngân hàng,<br>Gắn mã nhà cung cấp, nhân viên.</p></div><span class="go">→</span></a><a class="tile p" href="#tm"><div class="ic">💵</div><div><h3>Phiếu thu tiền mặt</h3><p>Kèm số hóa đơn,<br>Chỉ dựa vào file doanh thu, không cần sao kê.</p></div><span class="go">→</span></a><a class="tile b" href="#pc"><div class="ic">🧾</div><div><h3>Phiếu chi tiền mặt</h3><p>Nộp tiền mặt vào ngân hàng.</p></div><span class="go">→</span></a><a class="tile v" href="#bc"><div class="ic">📊</div><div><h3>Báo cáo – Thống kê</h3><p>Tổng thu – chi từng ngày, theo điểm,<br>Kiểm tra chênh lệch.</p></div><span class="go">→</span></a><a class="tile p" href="#tk"><div class="ic">📑</div><div><h3>Tổng hợp sao kê</h3><p>Số dư đầu kỳ, thu, chi,<br>số dư cuối kỳ từng tài khoản.</p></div><span class="go">→</span></a><a class="tile p" href="#ht"><div class="ic">🔍</div><div><h3>Đối chiếu sao kê – AMIS</h3><p>So sao kê, báo cáo điểm với sổ AMIS,<br>biết nghiệp vụ nào chưa vào sổ.</p></div><span class="go">→</span></a><a class="tile b" href="#bk"><div class="ic">📋</div><div><h3>Bảng kê</h3><p>Lưu trữ sao kê, doanh thu, hóa đơn,<br>Lập, in bảng kê theo kỳ, BC doanh thu.</p></div><span class="go">→</span></a></div></section>
-<section class="pg" id="pg-dulieu" hidden><p class="s">Chọn thư mục hoặc từng file một lần ở đây. Các trang khác tự dùng lại, không cần chọn lại. <a href="#home">← Về Trang chủ</a></p><div class="slot"></div><details class="c" id="gs_card"><summary><b>③ Tự động ghi chuyển khoản lên Google Sheet</b> <span class="mut">(bấm để mở)</span></summary><p class="s">Khi bạn chọn hoặc tải sao kê lên, trang tự tính chuyển khoản theo ngày (khung 17h và ngoại lệ giờ chốt ca) rồi ghi vào cột Chuyển khoản của file Google Sheet <b>CÁC ĐIỂM KINH DOANH CT / SG Txx.yyyy</b> đúng ngày, đúng điểm. Cần dán đoạn mã Apps Script bên dưới vào Google một lần.</p>
+<section class="pg" id="pg-dulieu" hidden><p class="s">Chọn thư mục hoặc từng file một lần ở đây. Các trang khác tự dùng lại, không cần chọn lại. <a href="#home">← Về Trang chủ</a></p><div class="slot"></div><details class="c" id="rn_card"><summary><b>✏️ Đổi tên file sao kê cho đúng quy ước</b> <span class="mut">(bấm để mở)</span></summary><div id="rn"></div></details><details class="c" id="gs_card"><summary><b>③ Tự động ghi chuyển khoản lên Google Sheet</b> <span class="mut">(bấm để mở)</span></summary><p class="s">Khi bạn chọn hoặc tải sao kê lên, trang tự tính chuyển khoản theo ngày (khung 17h và ngoại lệ giờ chốt ca) rồi ghi vào cột Chuyển khoản của file Google Sheet <b>CÁC ĐIỂM KINH DOANH CT / SG Txx.yyyy</b> đúng ngày, đúng điểm. Cần dán đoạn mã Apps Script bên dưới vào Google một lần.</p>
 <div class="bar" style="flex-wrap:wrap;gap:10px"><label>Địa chỉ Apps Script <input type="text" id="gs_url" placeholder="https://script.google.com/macros/s/…/exec" style="width:340px"></label><label>Mật khẩu <input type="text" id="gs_key" style="width:140px"></label></div>
 <div class="bar" style="flex-wrap:wrap;gap:14px"><label><input type="checkbox" id="gs_auto"> Tự gửi khi chọn sao kê</label><label><input type="checkbox" id="gs_over"> Ghi đè cả ô đã có số</label><button type="button" id="gs_go">📤 Gửi lên Google Sheet ngay</button></div>
 <p class="s" id="gs_st" style="margin:6px 0"></p><div id="gs_out"></div>
@@ -451,12 +514,12 @@ dien luc binh chanh=0300951119-022</textarea></div></div>
 <section class="pg" id="pg-pc" hidden><div class="slot"></div><p class="s">Lấy các dòng nộp tiền mặt vào tài khoản trong sao kê để lập phiếu chi tiền mặt.</p><div class="bar"><span class="mut">Số chứng từ tiếp theo chỉnh ở <a href="#dulieu">Dữ liệu đầu vào</a>.</span><button data-run="pc">▶ Tạo kết quả</button></div><div class="outslot"></div></section>
 <section class="pg" id="pg-bc" hidden><div class="slot"></div><p class="s">Tổng thu – chi từng ngày (cả công ty và theo điểm). Phía dưới có mục đối chiếu sao kê với sổ tiền gửi đã nhập. Phần đối chiếu chênh lệch bên dưới tự hiện sau khi chọn sao kê.</p><div class="bar"><span class="mut"></span><button data-run="bc">▶ Tạo kết quả</button></div><div class="outslot"></div><div id="rec"></div><div id="rcx"></div></section>
 
-<section class="pg" id="pg-bk" hidden><img id="lgo" alt="" hidden><div class="tabs"><button class="on" id="b1">🗂 Lưu trữ</button><button id="b3" hidden>🗃 Tổng hợp</button><button id="b2">📋 Bảng kê</button><button id="b4">📊 BC Doanh thu</button><button id="b5">⚙ Cài đặt in</button></div>
-<div class="pane on" id="p1"><p class="mut" id="cap"></p><div id="rn"></div><div id="kho"></div></div>
+<section class="pg" id="pg-bk" hidden><img id="lgo" alt="" hidden><div class="tabs"><button id="b1" hidden></button><button id="b3" hidden></button><button class="on" id="b2">📋 Bảng kê</button><button id="b4">📊 BC Doanh thu</button><button id="b5">⚙ Cài đặt in</button></div>
+<div class="pane" id="p1" hidden><p class="mut" id="cap"></p><div id="kho"></div></div>
 <div class="pane" id="p3"><div class="card"><h2>🗃 Tổng hợp file đã lưu</h2><div class="flt"><div><label>Loại</label><select id="thk"><option value="">Tất cả</option><option value="sk">Sao kê ngân hàng</option><option value="dt">Báo cáo doanh thu</option><option value="hd">Hóa đơn bán hàng</option><option value="sq">Sổ tiền mặt</option><option value="st">Sổ tiền gửi</option><option value="bk">Bảng kê đã lập</option></select></div><div><label>Tháng</label><select id="thm"></select></div><div><label>Tìm tên file</label><input type="text" id="thq" placeholder="vd KH, T09"></div></div><p class="mut" id="thsum"></p></div><div id="th"></div></div>
-<div class="pane" id="p4"><div class="card"><h2><span class="st">1</span>Lập báo cáo doanh thu theo tháng</h2><div class="flt"><div><label>Tháng báo cáo</label><select id="bm"></select></div></div><p class="mut">Từ hóa đơn (cột Doanh thu), sao kê (cột Chuyển khoản theo ca) và file báo cáo doanh thu mẫu của tháng đó trong kho. Cột Tiền mặt tự tính = Doanh thu − Chuyển khoản.</p><div class="bar"><button id="bgo">▶ Lập BC doanh thu</button><span class="mut" id="bst"></span></div></div><div id="bout"></div></div>
+<div class="pane" id="p4"><div class="card"><h2><span class="st">1</span>Lập báo cáo doanh thu theo tháng</h2><div class="flt"><div><label>File doanh thu đang dùng</label><select id="bm"></select></div></div><p class="mut">Từ hóa đơn (cột Doanh thu), sao kê (cột Chuyển khoản theo ca) và file doanh thu các điểm đã chọn ở trang Dữ liệu đầu vào (tool điền sẵn vào chính file đó). Cột Tiền mặt tự tính = Doanh thu − Chuyển khoản.</p><div class="bar"><button id="bgo">▶ Lập BC doanh thu</button><span class="mut" id="bst"></span></div></div><div id="bout"></div></div>
 <div class="pane" id="p5"><div id="cfg"></div></div>
-<div class="pane" id="p2">
+<div class="pane on" id="p2">
 <div class="card"><h2><span class="st">1</span>Chọn kỳ</h2><div class="flt">
 <div><label>Chọn nhanh</label><select id="pre"></select></div><div><label>Từ ngày</label><input type="date" id="d1"></div><div><label>Đến ngày</label><input type="date" id="d2"></div></div>
 <p class="mut" id="bk_src" style="margin:8px 0 0"></p><div class="bar"><button id="gen">▶ Lập bảng kê</button><span class="mut" id="bk_stt"></span></div></div>
@@ -466,7 +529,7 @@ dien luc binh chanh=0300951119-022</textarea></div></div>
 <p class="mut" id="bk_sum"></p><div class="wrap"><table class="l" id="bk_tb"></table></div>
 <div class="bar" style="margin-top:10px"><button class="alt" id="pv">◀</button><span class="mut" id="pg"></span><button class="alt" id="bk_nx">▶</button><span style="margin-left:auto"></span><button id="pr">🖨 Excel in A4 (từng ngày, từng điểm)</button><button id="xp">⬇ Tải Excel (cả 2 khu vực, từng khu vực, từng điểm)</button></div></div>
 </div></section>
-<div hidden id="ghost"><input type="checkbox" id="t_ck"><input type="checkbox" id="t_thu"><div class="card" id="dock"><h2>Chọn file đầu vào</h2><div class="bar" style="justify-content:flex-start;margin:0 0 6px"><button id="dirBtn">📁 Kết nối thư mục</button><button class="o" id="dirRe" hidden>🔄 Quét lại</button><span class="mut">Tự nhận sao kê, doanh thu, hóa đơn trong thư mục (Chrome, Edge). Không cần chọn từng file.</span></div><div class="in" id="dirSt" style="margin:0 0 10px"></div><input type="file" id="dirIn" webkitdirectory multiple hidden><div class="zones">
+<div hidden id="ghost"><input type="checkbox" id="t_ck"><input type="checkbox" id="t_thu"><div class="card" id="dock"><h2>Chọn file đầu vào</h2><div class="bar" style="justify-content:flex-start;margin:0 0 6px"><button id="dirBtn">📁 Kết nối thư mục</button><button class="o" id="dirRe" hidden>🔄 Quét lại</button><span class="mut">Tự nhận sao kê, doanh thu, hóa đơn trong thư mục (Chrome, Edge). Không cần chọn từng file.</span></div><label class="kq"><input type="checkbox" id="kqOn" checked><span>💾 Bấm tải kết quả ở bất kỳ mục nào thì <b>lưu thẳng vào thư mục _KET QUA</b> của thư mục đã kết nối (chưa kết nối thì tải về như bình thường)</span></label><div class="in" id="dirSt" style="margin:0 0 10px"></div><input type="file" id="dirIn" webkitdirectory multiple hidden><div class="zones">
 <div class="grp" data-k="st"><h3>① Ngân hàng &amp; doanh thu <small>cần cho hầu hết các mục</small></h3></div>
 <label class="f" data-k="st"><b>🏦 Sao kê Techcombank (.xlsx)</b><span id="n_st" class="fs" data-d="Chọn nhiều file, mỗi tài khoản 1 file">Chọn nhiều file, mỗi tài khoản 1 file</span><input type="file" id="st" accept=".xlsx,.xls" multiple></label>
 <label class="f" data-k="dt"><b>📈 Doanh thu các điểm (.xlsx)</b><span id="n_dt" class="fs" data-d="Chọn 2 file CẦN THƠ, SÀI GÒN">Chọn 2 file CẦN THƠ, SÀI GÒN</span><input type="file" id="dt" accept=".xlsx,.xls" multiple></label>
@@ -537,7 +600,7 @@ window.NP={EMB:{"ncc":[["0100109106","Tập đoàn Công nghiệp - Viễn thôn
  accTxt(a){const m={};this.get('acct').forEach(x=>m[x[0]]=x[2]||x[0]+' - '+x[1]);return m[a]||a},
  set(k,v){try{localStorage.setItem('np_'+k,JSON.stringify(v));localStorage.setItem('np_t_'+k,new Date().toLocaleDateString('vi-VN'))}catch(e){}this.stat()},
  stat(){const f=(k,n,id)=>{let t=null;try{t=localStorage.getItem('np_t_'+k)}catch(e){}const el=document.getElementById(id);if(el)el.textContent='Đang dùng '+this.get(k).length+' '+n+' · '+(t?'đã cập nhật ngày '+t:'danh sách gốc đã nhúng sẵn')};f('ncc','nhà cung cấp','nccStat');f('acct','tài khoản','accStat');f('emp','nhân viên','empStat')}};
-window.saveFile=async(fn,blob)=>{let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+window.saveFile=async(fn,blob)=>{try{if(window.npKQ&&await window.npKQ(blob,fn))return}catch(e){}let dl=null;try{dl=await claude.use('downloads')}catch(e){}
  if(dl){try{await dl.save({filename:fn,data:blob})}catch(e){if(e&&e.code!=='declined')alert('Không lưu được file: '+(e.message||e.code))}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}};
 window.saveXlsx=(wb,fn)=>saveFile(fn,new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
 </script>
@@ -1130,7 +1193,7 @@ async function save(kind,f){if(!DB||!AS)throw new Error('Chưa bật lưu trữ'
  await DB.collection('kho').doc(kind+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).set({kind,name:f.name,size:f.size,asset:up.id,month,tag,at:Date.now()})}
 async function fileOf(i){const t=await (await fetch('/_blob/'+i.asset)).text();return new File([unb64(t)],i.name)}
 async function dl1(i){const f=await fileOf(i);out1(f,f.name)}
-async function out1(blob,fn){if(DL){try{await DL.save({filename:fn,data:blob})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}}
+async function out1(blob,fn){try{if(window.npKQ&&await window.npKQ(blob,fn))return}catch(e){}if(DL){try{await DL.save({filename:fn,data:blob})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}}
 async function readInv(f){const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),m={};for(const n of wb.SheetNames){const R=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});
  {const h2=R.findIndex(r=>{const c=r.map(nm);return c.includes('so hoa don')&&c.includes('ngay hoa don')&&c.some(x=>x.startsWith('doanh so ban'))&&!c.includes('ma khach hang')});
   if(h2>=0){const c=R[h2].map(nm),i=k=>c.indexOf(k),iDs=c.findIndex(x=>x.startsWith('doanh so ban')),iT=c.indexOf('thue gtgt');
@@ -1157,8 +1220,10 @@ function flat(bks){const o=[];for(const b of bks){let cum=0;b.rows.forEach((r,i)
 const row=(l,i)=>[i+1,l.kv,l.ky,fd(l.d),String(l.so).padStart(8,'0'),(l.nuoc?'Doanh thu từ việc bán nước':PC.dg+' - '+(l.k==='CK'?'chuyển khoản':'tiền mặt')),l.k,l.amt,l.cum,l.tien];
 const fdh2=t=>{const d=new Date(t);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())+' '+fd(t)};
 function monthsNeeded(f,t){const m=[],d=new Date(f);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-1);const e=new Date(t);while(d<=e){m.push(d.toISOString().slice(0,7));d.setUTCMonth(d.getUTCMonth()+1)}return m}
-function srcInfo(){const el=$('bk_src');if(!el)return;const n=id=>$(id).files.length,kk=k=>ITEMS.filter(i=>i.kind===k).length;
- el.textContent='Nguồn dữ liệu: sao kê '+n('st')+' file'+(kk('sk')?' + '+kk('sk')+' trong kho':'')+' · báo cáo điểm '+n('dt')+' file'+(kk('dt')?' + '+kk('dt')+' trong kho':'')+' · hóa đơn '+(n('hd')||kk('hd')?'có (chỉ lấy số hóa đơn; doanh thu theo báo cáo điểm)':'không có, doanh thu lấy từ báo cáo điểm')+'. Chọn hoặc thêm file ở trang Dữ liệu đầu vào.'}
+function srcInfo(){const el=$('bk_src');if(!el)return;const n=id=>$(id).files.length;
+ const it=(ic,nm,c,need,note)=>'<span class="sx'+(c?' ok':need?' bad':' opt')+'">'+ic+' '+nm+' <b>'+c+'</b>'+(c?'':need?' ⚠ thiếu':' (không bắt buộc)')+'</span>';
+ el.innerHTML='<div class="srcx">'+it('🏦','Sao kê',n('st'),1)+it('📈','Doanh thu',n('dt'),1)+it('🧾','Hóa đơn',n('hd'),1)+'</div><span class="mut">Tool lấy file ở trang <a href="#dulieu">Dữ liệu đầu vào</a>. Thiếu file nào sẽ có cảnh báo khi lập bảng kê.</span>'}
+document.addEventListener('change',e=>{if(e.target&&e.target.type==='file')setTimeout(srcInfo,50)});
 async function defKy(){if($('d1').value||$('d2').value||!$('st').files.length)return;try{let lo=Infinity,hi=0;for(const fl of $('st').files){const s=await readSt(fl);if(s){lo=Math.min(lo,s.tu);hi=Math.max(hi,s.den)}}if(!isFinite(lo))return;const e=new Date(hi),m0=Date.UTC(e.getUTCFullYear(),e.getUTCMonth(),1);$('d1').value=dstr(Math.max(lo,m0));$('d2').value=dstr(hi)}catch(e){}}
 const BKW=[];async function gen(){$('bk_out').innerHTML='';BKW.length=0;const f=$('d1').value&&pdt($('d1').value),t=$('d2').value&&pdt($('d2').value);if(!f||!t||f>t)return say('Hãy chọn đúng kỳ (từ ngày ≤ đến ngày).','w');
  $('gen').disabled=true;$('bk_stt').textContent='Đang lập bảng kê…';srcInfo();try{const need=monthsNeeded(f,t),inM=i=>!i.month||String(i.month).includes('→')||need.includes(String(i.month).slice(0,7)),
@@ -1169,6 +1234,16 @@ const BKW=[];async function gen(){$('bk_out').innerHTML='';BKW.length=0;const f=
   const inv={},ik=v=>(v.ma||('?'+v.so))+'|'+v.d;for(const fl of [...$('hd').files])for(const v of await readInv(fl))inv[ik(v)]=v;for(const i of kHd)for(const v of await readInv(await fileOf(i)))inv[ik(v)]=v;
   const DTM={},DCK={},COV=new Set(),cD=(x,r)=>{const m=x.match(new RegExp('<c r="D'+r+'"[^>]*>(?:<f[^>]*>[^<]*</f>|<f[^>]*/>)?<v>([^<]*)</v>'));return m&&m[1]!==''?+m[1]:null},cC=(x,r)=>{const m=x.match(new RegExp('<c r="C'+r+'"[^>]*>(?:<f[^>]*>[^<]*</f>|<f[^>]*/>)?<v>([^<]*)</v>'));return m?+m[1]||0:0},rd=async fl=>{const dm=await loadDiem(fl);for(const sh of dm.sh)for(const[row,d]of[...dts(sh.xml)]){COV.add(sh.ky+'|'+d);const v=cC(sh.xml,row);if(v>0){DTM[sh.ky+'|'+d]=v;const dd=cD(sh.xml,row);if(dd!=null)DCK[sh.ky+'|'+d]=dd}}};
   for(const fl of [...$('dt').files])try{await rd(fl)}catch(e){say('Không đọc được báo cáo điểm '+fl.name,'w')}for(const i of kDt)try{await rd(await fileOf(i))}catch(e){}
+  {const W=[],nD=$('dt').files.length+kDt.length,nH=$('hd').files.length+kHd.length;
+   if(!nD)W.push('Chưa có file Doanh thu các điểm (CẦN THƠ, SÀI GÒN) ở trang Dữ liệu đầu vào → không có doanh thu để lập bảng kê.');
+   if(!nH)W.push('Chưa có Danh sách hóa đơn bán hàng (xuất từ AMIS) → bảng kê sẽ không có số hóa đơn.');
+   const act=new Set();for(const k of Object.keys(DTM)){const[ky,d]=k.split('|');if(+d>=f&&+d<=t)act.add(ky)}if(!act.size)ORDER.forEach(k=>act.add(k));
+   const cv={};for(const x of sts){if(!x.ky||x.ky==='CTY')continue;(cv[x.ky]??=[]).push([x.tu,x.den])}
+   const miss=[],part=[];for(const ky of act){const c=cv[ky];if(!c){miss.push(ky);continue}const lo=Math.min(...c.map(z=>z[0])),hi=Math.max(...c.map(z=>z[1]));if(lo>f||hi<t)part.push(ky+' (sao kê chỉ có '+fd(lo).slice(0,5)+' → '+fd(hi).slice(0,5)+')')}
+   if(miss.length)W.push('Thiếu sao kê của '+miss.length+' điểm: '+miss.join(', ')+' → bảng kê các điểm này không tách được chuyển khoản / tiền mặt.');
+   if(part.length)W.push('Sao kê chưa phủ hết kỳ '+fd(f).slice(0,5)+' → '+fd(t).slice(0,5)+': '+part.join('; ')+'.');
+   if(nD){const md=[];for(const ky of act){const L=[];for(let d=f;d<=t;d+=DAY)if(!(DTM[ky+'|'+d]>0))L.push(fd(d).slice(0,5));if(L.length)md.push(ky+' ('+(L.length>4?L.slice(0,4).join(', ')+'… '+L.length+' ngày':L.join(', '))+')')}if(md.length)W.push('File doanh thu chưa nhập doanh thu ngày: '+md.join('; ')+'.')}
+   if(W.length){const box=document.createElement('div');box.className='card bkwarn';box.innerHTML='<h2>⚠️ Thiếu file hoặc thiếu ngày</h2><ul>'+W.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="mut" style="margin:6px 0 0">Bổ sung file ở <a href="#dulieu">Dữ liệu đầu vào</a> rồi bấm Lập bảng kê lại. Bảng kê bên dưới vẫn lập với dữ liệu đang có.</p>';$('bk_out').prepend(box)}}
   const MAOF={};for(const[m,k]of Object.entries(KYOF))MAOF[k]??=m;let invs=[],syn=false;
   {const dDT=new Set(Object.keys(DTM).map(k=>+k.split('|')[1])),unk=Object.values(inv).filter(v=>!v.ma&&dDT.has(v.d));for(const k of Object.keys(inv))if(k.startsWith('?')&&!dDT.has(inv[k].d))delete inv[k];if(unk.length&&Object.keys(DTM).length){const byDay={},posCnt={};unk.forEach(v=>(byDay[v.d]??=[]).push(v));
     for(const d in byDay){const L=byDay[d].sort((a,b)=>a.so-b.so),cand=Object.keys(DTM).filter(k=>+k.split('|')[1]===+d),uk=new Set();
@@ -1233,11 +1308,11 @@ $('fkv').innerHTML='<option value="">Tất cả</option><option>Cần Thơ</opti
 $('fkv').onchange=()=>{const kv=$('fkv').value;$('fky').innerHTML='<option value="">Tất cả</option>'+(kv?KV[kv]:KYS).map(k=>'<option>'+k+'</option>').join('');apply()};['fky','ftt'].forEach(i=>$(i).onchange=apply);$('fso').oninput=apply;
 $('pv').onclick=()=>{PAGE=Math.max(0,PAGE-1);draw()};$('bk_nx').onclick=()=>{PAGE++;draw()};$('xp').onclick=xp;$('gen').onclick=gen;
 
-['Tất cả','Cần Thơ','Sài Gòn'].forEach(n=>{const b=document.createElement('button');b.className='alt';b.textContent=n==='Tất cả'?'Tất cả':'📍 '+n;b.onclick=()=>{$('fkv').value=n==='Tất cả'?'':n;$('fkv').onchange()};$('kvb').appendChild(b)});
+['Tất cả','Cần Thơ','Sài Gòn'].forEach(n=>{const b=document.createElement('button');b.className='alt';b.textContent=n==='Tất cả'?'Tất cả':'📍 '+n;if(n==='Tất cả')b.classList.add('on');b.onclick=()=>{$('fkv').value=n==='Tất cả'?'':n;$('fkv').onchange();[...$('kvb').children].forEach(x=>x.classList.toggle('on',x===b))};$('kvb').appendChild(b)});
 async function delItem(i){try{await AS.delete(i.asset)}catch(e){}await DB.collection('kho').doc(i.id).delete();await refresh()}
 const KO=['sk','dt','hd','sq','st','bk'],TABS=[['1','b1'],['3','b3'],['2','b2'],['4','b4'],['5','b5']];
 function tab(n){for(const[p,b]of TABS){$('p'+p).className='pane'+(p===n?' on':'');$(b).className=p===n?'on':''}if(n==='2'){setPre();srcInfo();defKy()}if(n==='3')drawTH(true);if(n==='4')fillBm();if(n==='5')drawCfg()}
-for(const[p,b]of TABS)$(b).onclick=()=>tab(p);
+for(const[p,b]of TABS)$(b).onclick=()=>tab(p);addEventListener('hashchange',()=>{if(location.hash==='#bk')tab('2')});if(location.hash==='#bk')setTimeout(()=>tab('2'),300);
 function drawTH(rb){const ms=[...new Set(ITEMS.map(i=>String(i.month||'').split(' → ')[0]).filter(Boolean))].sort().reverse();
  if(rb||$('thm').options.length!==ms.length+1){const c=$('thm').value;$('thm').innerHTML='<option value="">Tất cả</option>'+ms.map(m=>'<option>'+m+'</option>').join('');$('thm').value=ms.includes(c)?c:''}
  const ks=$('thk').value,mm=$('thm').value,q=nm($('thq').value),box=$('th');box.innerHTML='';let tot=0;
@@ -1252,13 +1327,13 @@ function* dts(xml){for(const m of xml.matchAll(RB)){if(/\bt="(s|str|inlineStr)"/
 function setCell(xml,ref,val){const re=new RegExp('<c r="'+ref+'"([^>]*?)(?:/>|>[\\s\\S]*?</c>)'),m=xml.match(re);if(!m)return[xml,false];const at=m[1].replace(/\s+t="[^"]*"/g,'').replace(/\/$/,'');return[xml.replace(re,()=>'<c r="'+ref+'"'+at+'><v>'+val+'</v></c>'),true]}
 async function loadDiem(f){const z=await JSZip.loadAsync(await f.arrayBuffer()),P=new DOMParser(),g=async p=>P.parseFromString(await z.file(p).async('string'),'text/xml'),wb=await g('xl/workbook.xml'),rel=await g('xl/_rels/workbook.xml.rels'),tg={};for(const r of rel.getElementsByTagName('Relationship'))tg[r.getAttribute('Id')]=r.getAttribute('Target');const sh=[];for(const s of wb.getElementsByTagName('sheet')){const ky=S2K[nm(s.getAttribute('name'))];if(!ky)continue;let t=tg[s.getAttribute('r:id')];t=t.startsWith('/')?t.slice(1):'xl/'+t;sh.push({ky,path:t,xml:await z.file(t).async('string')})}return{z,sh}}
 function say2(t,c){const d=document.createElement('div');d.className='msg '+(c||'');d.textContent=t;$('bout').appendChild(d)}
-function fillBm(){const ms=[...new Set(ITEMS.filter(i=>i.kind==='dt').map(i=>i.month))].filter(Boolean).sort().reverse();$('bm').innerHTML=ms.length?ms.map(m=>'<option value="'+m+'">Tháng '+m.slice(5)+'/'+m.slice(0,4)+'</option>').join(''):'<option value="">(chưa có báo cáo doanh thu trong kho)</option>'}
-async function bcdt(){const m=$('bm').value,O=$('bout');O.innerHTML='';if(!m)return say2('Chưa có file báo cáo doanh thu nào trong kho (tab Lưu trữ → ② Báo cáo doanh thu).','w');$('bgo').disabled=true;$('bst').textContent='Đang lập…';
- try{const hd=ITEMS.filter(i=>i.kind==='hd');if(!hd.length)throw new Error('Chưa có danh sách hóa đơn trong kho.');const p=new Date(m+'-01T00:00:00Z');p.setUTCMonth(p.getUTCMonth()-1);const need=[m,p.toISOString().slice(0,7)],sk=ITEMS.filter(i=>i.kind==='sk'&&need.includes(String(i.month)));if(!sk.length)throw new Error('Chưa có sao kê của tháng '+m+' trong kho.');
-  const DT={};for(const i of hd)for(const v of await readInv(await fileOf(i))){const ky=KYOF[v.ma];if(ky)DT[ky+'|'+v.d]=v.tien}
-  const sales={},cov={};for(const i of sk){const s=await readSt(await fileOf(i));if(!s||!s.ky||s.ky==='CTY')continue;sales[s.ky]=(sales[s.ky]||[]).concat(s.rows.filter(t=>kind(t)==='BL'));const lo=Math.min(...s.rows.map(t=>t.req)),hi=s.den+DAY-1000,c=cov[s.ky];cov[s.ky]=c?[Math.min(c[0],lo),Math.max(c[1],hi)]:[lo,hi]}
+function fillBm(){const f=[...$('dt').files].map(x=>x.name);$('bm').innerHTML=f.length?'<option value="chon">'+esc(f.join(' + '))+'</option>':'<option value="">(chưa chọn file doanh thu ở Dữ liệu đầu vào)</option>'}
+async function bcdt(){const m=$('bm').value,O=$('bout');O.innerHTML='';fillBm();if(!$('bm').value)return say2('Chọn file doanh thu các điểm, danh sách hóa đơn và sao kê ở trang Dữ liệu đầu vào trước.','w');$('bgo').disabled=true;$('bst').textContent='Đang lập…';
+ try{const hd=[...$('hd').files];if(!hd.length)throw new Error('Chưa chọn danh sách hóa đơn bán hàng ở trang Dữ liệu đầu vào.');const sk=[...$('st').files];if(!sk.length)throw new Error('Chưa chọn sao kê ở trang Dữ liệu đầu vào.');
+  const DT={};for(const i of hd)for(const v of await readInv(i)){const ky=KYOF[v.ma];if(ky)DT[ky+'|'+v.d]=v.tien}
+  const sales={},cov={};for(const i of sk){const s=await readSt(i);if(!s||!s.ky||s.ky==='CTY')continue;sales[s.ky]=(sales[s.ky]||[]).concat(s.rows.filter(t=>kind(t)==='BL'));const lo=Math.min(...s.rows.map(t=>t.req)),hi=s.den+DAY-1000,c=cov[s.ky];cov[s.ky]=c?[Math.min(c[0],lo),Math.max(c[1],hi)]:[lo,hi]}
   const agg={},outs=[];let skip=0;
-  for(const it of ITEMS.filter(i=>i.kind==='dt'&&i.month===m)){const dm=await loadDiem(await fileOf(it));
+  for(const it of [...$('dt').files]){const dm=await loadDiem(it);
    for(const sh of dm.sh){let x=sh.xml;for(const[row,d]of[...dts(sh.xml)]){const k=sh.ky+'|'+d,dt=DT[k]||0,c=cov[sh.ky],ab=NP.win(sh.ky,d,GIO),a=ab[0],b=ab[1];let ck=null;if(c&&a>=c[0]&&b<=c[1])ck=(sales[sh.ky]||[]).reduce((q,t)=>q+(t.req>=a&&t.req<b?t.credit:0),0);else skip++;
      agg[k]={ky:sh.ky,d,dt,ck};if(dt>0||ck>0){x=setCell(x,'C'+row,Math.round(dt))[0];if(ck!=null)x=setCell(x,'D'+row,Math.round(ck))[0]}}dm.z.file(sh.path,x)}
    let w=await dm.z.file('xl/workbook.xml').async('string');w=/<calcPr/.test(w)?w.replace(/<calcPr([^>]*?)\/>/,(q,a)=>'<calcPr'+a.replace(/\s+fullCalcOnLoad="[^"]*"/,'')+' fullCalcOnLoad="1"/>'):w.replace(/(<extLst|<\/workbook>)/,'<calcPr fullCalcOnLoad="1"/>$1');dm.z.file('xl/workbook.xml',w);outs.push([it.name,await dm.z.generateAsync({type:'blob',compression:'DEFLATE'})])}
@@ -1271,7 +1346,7 @@ async function bcdt(){const m=$('bm').value,O=$('bout');O.innerHTML='';if(!m)ret
   for(const d of days){const a=D[d+'|Cần Thơ']||{dt:0,ck:0},b=D[d+'|Sài Gòn']||{dt:0,ck:0};h2+='<tr><td>'+fd(d)+'</td>'+[a,b].map(e=>'<td class="n">'+money(e.dt)+'</td><td class="n">'+money(e.ck)+'</td><td class="n">'+money(e.dt-e.ck)+'</td>').join('')+'<td class="n">'+money(a.dt+b.dt)+'</td></tr>'}
   h2+='</table>';const c1=document.createElement('div');c1.className='card wrap';c1.innerHTML='<h2>Kết quả theo khu vực</h2>'+h;O.appendChild(c1);const c2=document.createElement('div');c2.className='card wrap';c2.innerHTML='<h2>Chi tiết theo ngày</h2>'+h2;O.appendChild(c2);
   const bar=document.createElement('div');bar.className='bar';bar.style.marginBottom='12px';for(const[n,bl]of outs){const b=document.createElement('button');b.textContent='⬇ '+n;b.onclick=()=>out1(bl,'BC DOANH THU - '+n);bar.appendChild(b)}O.insertBefore(bar,c1);
-  say2('Đã lập báo cáo doanh thu tháng '+m+' từ '+hd.length+' danh sách hóa đơn và '+sk.length+' sao kê. Cột Doanh thu lấy từ hóa đơn, Chuyển khoản lấy theo ca '+GIO+'h từ sao kê, Tiền mặt tự tính trong file Excel.','ok');if(skip)say2(skip+' ô điểm-ngày sao kê chưa phủ trọn ca nên để trống cột Chuyển khoản.','w')}
+  say2('Đã lập báo cáo doanh thu từ '+hd.length+' danh sách hóa đơn và '+sk.length+' sao kê. Cột Doanh thu lấy từ hóa đơn, Chuyển khoản lấy theo ca '+GIO+'h từ sao kê, Tiền mặt tự tính trong file Excel.','ok');if(skip)say2(skip+' ô điểm-ngày sao kê chưa phủ trọn ca nên để trống cột Chuyển khoản.','w')}
  catch(e){say2(e.message,'w')}finally{$('bgo').disabled=false;$('bst').textContent=''}}
 $('bgo').onclick=bcdt;
 
@@ -1340,11 +1415,11 @@ $('lgo').src='data:image/jpeg;base64,'+LOGO64;
 /* ===== Đổi tên file sao kê: STK_TÊN_THÁNG (ngày đầu-ngày cuối) + kết nối thư mục ===== */
 (()=>{const RN=$('rn');if(!RN)return;
 RN.innerHTML='<div class="card"><h2>✏️ Đổi tên file sao kê theo quy ước</h2>'
-+'<p class="mut" style="margin:0 0 8px">Tên mới: <b>STK_TÊN_THÁNG (ngày đầu-ngày cuối)</b>, ví dụ <b>254398888_TNP_T10 (01.10-31.10).xlsx</b>. Số tài khoản và khoảng ngày đọc từ trong file, tên điểm lấy theo danh sách tài khoản ở Cài đặt.</p>'
-+'<div class="bar" style="justify-content:flex-start"><button id="rnDir">📁 Kết nối thư mục sao kê</button><button class="o" id="rnRe" hidden>🔄 Quét lại</button><button class="o" id="rnPick">📄 Chọn file…</button></div>'
++'<p class="mut" style="margin:0 0 8px">Tên mới: <b>STK_TÊN_THÁNG (ngày đầu-ngày cuối)</b>, ví dụ <b>254398888_TNP_T10 (01.10-31.10).xlsx</b>. Tool <b>tự đọc các sao kê đã chọn / kết nối ở phần trên</b>, lấy số tài khoản và khoảng ngày trong file, tên điểm theo danh sách tài khoản ở Danh mục dùng chung.</p>'
++'<div hidden><button id="rnDir"></button><button id="rnRe"></button><button id="rnPick"></button></div>'
 +'<input type="file" id="rnIn" accept=".xlsx,.xls" multiple hidden><input type="file" id="rnDirIn" webkitdirectory multiple hidden>'
 +'<div class="in" id="rnSt" style="margin:0 0 8px"></div><div class="wrap" id="rnTb"></div>'
-+'<div id="rnAct" hidden><label class="tick" style="border:0;padding:8px 0"><input type="checkbox" id="rnKho" checked><span>Đồng thời lưu vào Lưu trữ (tab Tổng hợp) với tên mới<small>Bỏ qua file đã có cùng tên trong Lưu trữ.</small></span></label>'
++'<div id="rnAct" hidden><input type="checkbox" id="rnKho" hidden>'
 +'<div class="bar" style="justify-content:flex-start"><button id="rnGo">✔ Đổi tên trong thư mục</button><button class="alt" id="rnZip">⬇ Tải .zip (tên mới)</button><span class="mut" id="rnMsg"></span></div></div></div>';
 const idbR=()=>new Promise((res,rej)=>{const r=indexedDB.open('np',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const hgetR=async()=>{try{const d=await idbR();return await new Promise(res=>{const q=d.transaction('h').objectStore('h').get('bkdir');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}};
@@ -1354,7 +1429,7 @@ const dm=t=>{const d=new Date(t);return pad(d.getUTCDate())+'.'+pad(d.getUTCMont
 function mkName(s,ext){const ky=(s.ky||'').replace(/[\\\/:*?"<>|]/g,'.'),a=new Date(s.tu),b=new Date(s.den),m1=pad(a.getUTCMonth()+1),m2=pad(b.getUTCMonth()+1);
  const mm=(a.getUTCFullYear()===b.getUTCFullYear()&&m1===m2)?'T'+m1:'T'+m1+'-T'+m2;
  return [s.so,ky,mm].filter(Boolean).join('_')+' ('+dm(s.tu)+'-'+dm(s.den)+')'+ext}
-async function walkR(h,depth,out){for await(const[name,e]of h.entries()){if(e.kind==='file'){if(/\.xlsx?$/i.test(name)&&!name.startsWith('~$'))out.push({fh:e,parent:h,file:await e.getFile()})}else if(depth<2&&!name.startsWith('.'))await walkR(e,depth+1,out)}}
+async function walkR(h,depth,out){for await(const[name,e]of h.entries()){if(e.kind==='file'){if(/\.xlsx?$/i.test(name)&&!name.startsWith('~$'))out.push({fh:e,parent:h,file:await e.getFile()})}else if(depth<3&&!name.startsWith('.')&&!name.startsWith('_')&&!/k(e|ế)t qu(a|ả)/i.test(name.normalize('NFC')))await walkR(e,depth+1,out)}}
 async function analyse(items,label){const st=$('rnSt');st.textContent='Đang đọc '+items.length+' file…';
  if(typeof XLSX==='undefined'){st.textContent='Chưa tải được thư viện đọc Excel. Kiểm tra mạng rồi thử lại.';return}
  ENT=[];let skip=0;
@@ -1375,7 +1450,7 @@ function draw(){const T=$('rnTb'),A=$('rnAct');if(!ENT.length){T.innerHTML='';A.
  $('rnAll').checked=ENT.every(e=>e.chk||e.name===e.newName||e.done);
  $('rnAll').onchange=ev=>{ENT.forEach(e=>{if(e.name!==e.newName&&!e.done)e.chk=ev.target.checked});draw()};
  T.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{ENT[+c.dataset.i].chk=c.checked});
- $('rnGo').disabled=!ROOT;$('rnGo').title=ROOT?'':'Cần kết nối thư mục (Chrome, Edge) để đổi tên trực tiếp. Có thể tải .zip.'}
+ $('rnGo').disabled=false;$('rnGo').title='Đổi tên ngay trong thư mục đã kết nối ở trên (cần Chrome/Edge). Không có thư mục thì dùng Tải .zip.'}
 const chosen=()=>ENT.filter(e=>e.chk&&!e.done&&e.name!==e.newName);
 const exists=async(d,n)=>{try{await d.getFileHandle(n);return true}catch(_){return false}};
 async function toKho(list,msgs){if(!$('rnKho').checked)return 0;if(!(typeof DB!=='undefined'&&DB&&AS)){msgs.push('Chưa bật được Lưu trữ ở chế độ này nên không lưu vào Lưu trữ.');return 0}
@@ -1383,7 +1458,7 @@ async function toKho(list,msgs){if(!$('rnKho').checked)return 0;if(!(typeof DB!=
  if(n)await refresh();return n}
 async function ensureRW(h){let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});return p==='granted'}
 $('rnGo').onclick=async()=>{const L=chosen(),M=$('rnMsg');if(!L.length){M.textContent='Chưa chọn file nào cần đổi tên.';return}
- if(!ROOT){M.textContent='Cần kết nối thư mục để đổi tên trực tiếp.';return}
+ if(!ROOT){const h=await hgetM();if(!h){M.textContent='Chưa kết nối thư mục ở phần trên (nút 📁 Kết nối thư mục, Chrome/Edge). Bạn có thể bấm Tải .zip để lấy file tên mới.';return}try{if(!(await ensureRW(h))){M.textContent='Chưa được cấp quyền ghi vào thư mục.';return}}catch(e){M.textContent='Không xin được quyền ghi: '+(e.message||e.name);return}M.textContent='Đang tìm file trong thư mục “'+h.name+'”…';const all=[];await walkR(h,0,all);let miss=0;for(const e of L){const m=all.find(a=>a.file.name===e.name&&a.file.size===e.file.size);if(m){e.fh=m.fh;e.parent=m.parent}else miss++}if(miss){M.textContent='Có '+miss+' file không nằm trong thư mục “'+h.name+'” nên không đổi tên trực tiếp được, dùng Tải .zip.';return}ROOT=h}
  try{if(!(await ensureRW(ROOT))){M.textContent='Chưa được cấp quyền ghi vào thư mục.';return}}catch(e){M.textContent='Không xin được quyền ghi: '+(e.message||e.name);return}
  $('rnGo').disabled=true;let ok=0;const msgs=[],done=[];
  for(const e of L){try{if(await exists(e.parent,e.newName)){e.note='Thư mục đã có file tên này, bỏ qua';e.chk=false;continue}
@@ -1406,14 +1481,16 @@ $('rnDirIn').onchange=async e=>{const fs=[...e.target.files].filter(f=>/\.xlsx?$
 $('rnPick').onclick=()=>$('rnIn').click();
 $('rnIn').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;ROOT=null;await analyse(fs.map(f=>({file:f})),'');e.target.value=''};
 $('rnRe').onclick=async()=>{const h=await hgetR();if(!h)return;try{if(!(await ensureRW(h))){$('rnSt').textContent='Chưa được cấp quyền đọc/ghi thư mục.';return}await scanDir(h)}catch(e){$('rnSt').textContent='Không đọc lại được thư mục: '+(e.message||e.name)+'. Bấm “Kết nối thư mục sao kê” để chọn lại.'}};
-showRe()})();
+const hgetM=async()=>{try{const d=await idbR();return await new Promise(res=>{const q=d.transaction('h').objectStore('h').get('dir');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}};
+const fromSt=()=>{const fs=[...($('st').files||[])];ROOT=null;if(!fs.length){ENT=[];$('rnSt').textContent='Chưa có sao kê. Chọn sao kê hoặc kết nối thư mục ở phần trên, mục này tự đọc và đề xuất tên mới.';draw();return}analyse(fs.map(f=>({file:f})),'')};
+$('st').addEventListener('change',()=>setTimeout(fromSt,100));setTimeout(fromSt,500)})();
 
 window.NPBK={readSt,ACC};
 init();
 
 })();</script>
 <script>(()=>{const $=id=>document.getElementById(id);
-const P={home:['Chào bạn!','Cùng quản lý thu chi thật dễ dàng nhé ♡'],sk:['📈 Chuyển khoản theo ca','Tính tiền chuyển khoản từng ca và điền sẵn vào file doanh thu điểm.'],tg:['🏦 Thu tiền gửi','Lập phiếu thu tiền gửi từ sao kê.'],nb:['🔁 Chuyển khoản nội bộ','Tự nhận diện lệnh chuyển nội bộ, đối chiếu sao kê, xuất phiếu chuyển tiền nội bộ.'],unc:['📤 Phiếu chi tiền gửi (UNC)','Lấy từ các lệnh chi ra ngoài trong sao kê. Lương gộp 1 phiếu mỗi tài khoản mỗi ngày, đối tượng là mã điểm (H51, ADV…); phí ngân hàng = phí + VAT.'],tm:['💵 Phiếu thu tiền mặt','Lập từ số liệu file doanh thu các điểm.'],pc:['🧾 Phiếu chi tiền mặt','Nộp tiền mặt vào ngân hàng.'],bc:['📊 Báo cáo – Thống kê','Tổng hợp thu chi, kiểm tra chênh lệch.'],bk:['📋 Bảng kê','Lưu trữ file, lập bảng kê theo kỳ, in A4, báo cáo doanh thu.'],ht:['🔍 Đối chiếu sao kê – AMIS','Chọn sao kê và Sổ tiền gửi ngân hàng xuất từ AMIS: tool chỉ ra dòng nào trên sao kê chưa nhập AMIS và dòng nào trong AMIS không có trên sao kê.'],tk:['📑 Tổng hợp sao kê','Số dư đầu kỳ, thu, chi, số dư cuối kỳ từng tài khoản trong tháng.'],dulieu:['📂 Dữ liệu đầu vào','Chọn file một lần; cập nhật nhà cung cấp, nhân viên, tài khoản, số chứng từ.']};
+const P={home:['Chào bạn!','Cùng quản lý thu chi thật dễ dàng nhé ♡'],sk:['📈 Chuyển khoản theo ca','Tính tiền chuyển khoản từng ca và điền sẵn vào file doanh thu điểm.'],tg:['🏦 Thu tiền gửi','Lập phiếu thu tiền gửi từ sao kê.'],nb:['🔁 Chuyển khoản nội bộ','Tự nhận diện lệnh chuyển nội bộ, đối chiếu sao kê, xuất phiếu chuyển tiền nội bộ.'],unc:['📤 Phiếu chi tiền gửi (UNC)','Lấy từ các lệnh chi ra ngoài trong sao kê. Lương gộp 1 phiếu mỗi tài khoản mỗi ngày, đối tượng là mã điểm (H51, ADV…); phí ngân hàng = phí + VAT.'],tm:['💵 Phiếu thu tiền mặt','Lập từ số liệu file doanh thu các điểm.'],pc:['🧾 Phiếu chi tiền mặt','Nộp tiền mặt vào ngân hàng.'],bc:['📊 Báo cáo – Thống kê','Tổng hợp thu chi, kiểm tra chênh lệch.'],bk:['📋 Bảng kê','Lập bảng kê theo kỳ, in A4, báo cáo doanh thu từ file ở trang Dữ liệu đầu vào.'],ht:['🔍 Đối chiếu sao kê – AMIS','Chọn sao kê và Sổ tiền gửi ngân hàng xuất từ AMIS: tool chỉ ra dòng nào trên sao kê chưa nhập AMIS và dòng nào trong AMIS không có trên sao kê.'],tk:['📑 Tổng hợp sao kê','Số dư đầu kỳ, thu, chi, số dư cuối kỳ từng tài khoản trong tháng.'],dulieu:['📂 Dữ liệu đầu vào','Chọn file một lần; cập nhật nhà cung cấp, nhân viên, tài khoản, số chứng từ.']};
 const NEED={tk:'st',ht:'st dt fv',dulieu:'st dt hd fe fv pt cn info gio',home:'st dt hd fv gio',sk:'st dt gio',tg:'st fv',nb:'st info fv',unc:'st info fv cn',tm:'dt fv pt',pc:'st fv',bc:'st fv'};let cur='home';
 function sync(){const need=(NEED[cur]||'').split(' ');$('dock').querySelectorAll('[data-k]').forEach(b=>b.hidden=!need.includes(b.dataset.k))}
 const LBL={st:['🏦','Sao kê'],dt:['📈','Doanh thu'],hd:['🧾','Hóa đơn'],fv:['📒','Sổ chi tiết'],pt:['💵','Phiếu thu AMIS'],cn:['📕','Công nợ 331']};
@@ -1440,11 +1517,11 @@ show(location.hash.slice(1))})();
 const nm=s=>String(s||'').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
 const PT0=['an duong vuong','go vap','ky hoa','3.2','3/2','h51','le binh','nvc sg','pham hung','tran hoang na','tran nam phu','local 3 tnp moi','ung van khiem'];
 const PT=()=>new Set([...PT0,...NP.pts().map(p=>nm(p.sheet||p.name))]);
-const LB={st:'sao kê',dt:'doanh thu',hd:'hóa đơn',fe:'chi tiền gửi đã nhập',fv:'sổ chi tiết / số chứng từ',ncc:'nhà cung cấp',emp:'nhân viên',acct:'tài khoản'};
+const LB={st:'sao kê',dt:'doanh thu',hd:'hóa đơn',pt:'phiếu thu AMIS',cn:'công nợ 331',fe:'chi tiền gửi đã nhập',fv:'sổ chi tiết / số chứng từ',ncc:'nhà cung cấp',emp:'nhân viên',acct:'tài khoản'};
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('np',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const hget=async()=>{try{const d=await idb();return await new Promise(res=>{const q=d.transaction('h').objectStore('h').get('dir');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}};
 const hset=async h=>{try{const d=await idb();d.transaction('h','readwrite').objectStore('h').put(h,'dir')}catch(e){}};
-async function walk(h,depth,out){for await(const[name,e]of h.entries()){if(e.kind==='file'){if(/\.xlsx?$/i.test(name)&&!name.startsWith('~$'))out.push(await e.getFile())}else if(depth<3&&!name.startsWith('.'))await walk(e,depth+1,out)}}
+async function walk(h,depth,out,pp){pp=pp||'';for await(const[name,e]of h.entries()){if(e.kind==='file'){if(/\.xlsx?$/i.test(name)&&!name.startsWith('~$')){const f=await e.getFile();try{f._p=pp}catch(_){}out.push(f)}}else if(depth<4&&!name.startsWith('.')&&!name.startsWith('_')&&!/k(e|ế)t qu(a|ả)/i.test(name.normalize('NFC')))await walk(e,depth+1,out,pp+'/'+name)}}
 const looksSo=async f=>{try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',sheetRows:15});for(const sn of wb.SheetNames){const R=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});if(R.slice(0,15).some(r=>/so (chi tiet|quy tien mat|tien gui|ke toan)|so chung tu|so hieu chung tu|so phieu (thu|chi)/.test(nm(r.join(' ')))))return true}}catch(e){}return false};
 const rowsOf=async(f,max)=>{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',...(max?{sheetRows:max}:{})});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''})};
 const parseNcc=R=>{const L=[];R.forEach(r=>{if(typeof r[0]==='number'&&r[1]&&r[2])L.push([String(r[1]),String(r[2])])});return L};
@@ -1454,12 +1531,12 @@ async function tryList(f,o){try{const R=await rowsOf(f,80),ctx=nm(R.slice(0,12).
  if(parseEmp(R).length>=3&&/nhan vien/.test(ctx)){o.emp.push(f);return true}
  if(R.filter(r=>/^\s*\d{8,}\s*(-\s*.+)?$/.test(String(r[1]))).length>=3&&/tai khoan/.test(ctx)&&parseAcct(R).length>=3){o.acct.push(f);return true}
  if(parseNcc(R).length>=5&&/nha cung cap|\bncc\b/.test(ctx)){o.ncc.push(f);return true}}catch(e){}return false}
-async function classify(files){const o={st:[],dt:[],hd:[],fe:[],fv:[],ncc:[],emp:[],acct:[],skip:[]},pt=PT();
+async function classify(files){const o={st:[],dt:[],hd:[],pt:[],cn:[],fe:[],fv:[],ncc:[],emp:[],acct:[],skip:[]},pt=PT();
  for(const f of files){if(!/\.xlsx?$/i.test(f.name)||f.name.startsWith('~$'))continue;let sh=[];
   try{sh=XLSX.read(await f.arrayBuffer(),{type:'array',bookSheets:true}).SheetNames.map(nm)}catch(e){o.skip.push(f.name);continue}
-  const n=nm(f.name).replace(/[_\-.]+/g,' ');
+  const fp=nm(f._p||String(f.webkitRelativePath||'').split('/').slice(0,-1).join('/')).replace(/[_\-.\/]+/g,' '),n=(nm(f.name).replace(/[_\-.]+/g,' ')+' | '+fp);
   if(sh.includes('txn enquiry'))o.st.push(f);else if(sh.filter(s=>pt.has(s)).length>=2)o.dt.push(f);
-  else if(sh.some(s=>s.includes('ban hang'))||n.includes('hoa don'))o.hd.push(f);else if(n.includes('chi tien gui'))o.fe.push(f);
+  else if(sh.some(s=>s.includes('ban hang'))||n.includes('hoa don'))o.hd.push(f);else if(n.includes('chi tien gui'))o.fe.push(f);else if(/thu tien mat|phieu thu amis/.test(n))o.pt.push(f);else if(/cong no|\b331\b/.test(n))o.cn.push(f);else if(/so chi tiet|so tien gui|so quy/.test(fp))o.fv.push(f);
   else if(await tryList(f,o)){}else if(/nhat ky|so chung tu|phieu thu|phieu chi|so quy|so chi tiet|so ke toan|quy tien mat|so tien gui|tien gui ngan hang|so tien mat|so ngan hang/.test(n))o.fv.push(f);else if(await looksSo(f))o.fv.push(f);else o.skip.push(f.name)}
  return o}
 function setFiles(id,arr){if(!arr.length)return;const i=$(id),d=new DataTransfer();(i.multiple?arr:[arr.slice().sort((a,b)=>b.lastModified-a.lastModified)[0]]).forEach(f=>d.items.add(f));i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}))}
@@ -1467,7 +1544,7 @@ async function apply(files,label){const st=$('dirSt');st.textContent='Đang đ�
  if(typeof XLSX==='undefined'){st.textContent='Chưa tải được thư viện đọc Excel. Kiểm tra mạng rồi thử lại.';return}
  const o=await classify(files),got=Object.keys(LB).filter(k=>o[k].length);
  const ID={ncc:'fn',emp:'fl'};let needReload=false;
- got.forEach(k=>{if(k!=='acct'&&!ID[k])setFiles(k,o[k])});
+ got.forEach(k=>{if(k!=='acct'&&!ID[k])setFiles({pt:'tmAmis',cn:'nvkf'}[k]||k,o[k])});
  for(const k of ['ncc','emp','acct']){if(!o[k].length)continue;try{const f=o[k].slice().sort((a,b)=>b.lastModified-a.lastModified)[0],R=await rowsOf(f),L=k==='ncc'?parseNcc(R):k==='emp'?parseEmp(R):parseAcct(R);
    if(!L.length||JSON.stringify(L)===JSON.stringify(NP.get(k)))continue;
    if(k==='acct'){NP.set('acct',L);needReload=true}else setFiles(ID[k],[f])}catch(e){}}
@@ -1476,10 +1553,10 @@ async function apply(files,label){const st=$('dirSt');st.textContent='Đang đ�
 async function scan(h){const out=[];await walk(h,0,out);await apply(out,h.name)}
 async function showRe(){const h=await hget();if(h){$('dirRe').hidden=false;$('dirRe').textContent='🔄 Quét lại “'+h.name+'”'}}
 $('dirBtn').onclick=async()=>{const st=$('dirSt');
- if(window.showDirectoryPicker){try{const h=await showDirectoryPicker({mode:'read'});await hset(h);await showRe();await scan(h);return}catch(e){if(e&&e.name==='AbortError')return;st.textContent='Không mở được thư mục trực tiếp ('+(e.name||'lỗi')+'), chuyển sang hộp chọn thư mục thường.'}}
+ if(window.showDirectoryPicker){try{const h=await showDirectoryPicker({mode:'readwrite'});await hset(h);await showRe();await scan(h);return}catch(e){if(e&&e.name==='AbortError')return;st.textContent='Không mở được thư mục trực tiếp ('+(e.name||'lỗi')+'), chuyển sang hộp chọn thư mục thường.'}}
  $('dirIn').click()};
-$('dirIn').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;const root=(fs[0].webkitRelativePath||'').split('/')[0]||'thư mục';await apply(fs,root)};
-$('dirRe').onclick=async()=>{const h=await hget();if(!h)return;try{let p=await h.queryPermission({mode:'read'});if(p!=='granted')p=await h.requestPermission({mode:'read'});if(p!=='granted'){$('dirSt').textContent='Chưa được cấp quyền đọc thư mục.';return}await scan(h)}catch(e){$('dirSt').textContent='Không đọc lại được thư mục: '+(e.message||e.name)+'. Bấm “Kết nối thư mục” để chọn lại.'}};
+$('dirIn').onchange=async e=>{const fs=[...e.target.files].filter(f=>!String(f.webkitRelativePath||'').split('/').slice(1,-1).some(x=>x.startsWith('_')||x.startsWith('.')||/k(e|ế)t qu(a|ả)/i.test(x.normalize('NFC'))));if(!fs.length)return;const root=(fs[0].webkitRelativePath||'').split('/')[0]||'thư mục';await apply(fs,root)};
+$('dirRe').onclick=async()=>{const h=await hget();if(!h)return;try{let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});if(p!=='granted'){p=await h.queryPermission({mode:'read'});if(p!=='granted')p=await h.requestPermission({mode:'read'})}if(p!=='granted'){$('dirSt').textContent='Chưa được cấp quyền đọc thư mục.';return}await scan(h)}catch(e){$('dirSt').textContent='Không đọc lại được thư mục: '+(e.message||e.name)+'. Bấm “Kết nối thư mục” để chọn lại.'}};
 showRe()})();
 </script>
 <script>(()=>{const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1497,7 +1574,7 @@ $('pSave').onclick=()=>{const v=id=>$(id).value.trim(),ky=v('p_ky'),name=v('p_na
 draw()})();
 </script>
 <script>(()=>{const $=id=>document.getElementById(id);
-const isF=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files'),zone=e=>e.target.closest&&e.target.closest('label.f');
+const isF=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files'),zone=e=>{if(!e.target.closest)return null;const l=e.target.closest('label.f');if(l)return l;const d=e.target.closest('details.fz');return d?d.querySelector('label.f'):null};
 document.addEventListener('dragover',e=>{if(!isF(e))return;e.preventDefault();const l=zone(e);document.querySelectorAll('label.f.drag').forEach(x=>x!==l&&x.classList.remove('drag'));if(l)l.classList.add('drag')});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.querySelectorAll('label.f.drag').forEach(x=>x.classList.remove('drag'))});
 document.addEventListener('drop',e=>{if(!isF(e))return;e.preventDefault();document.querySelectorAll('label.f.drag').forEach(x=>x.classList.remove('drag'));const l=zone(e);if(!l)return;const i=l.querySelector('input[type=file]');if(!i)return;
@@ -1660,4 +1737,19 @@ let t=0;const later=()=>{clearTimeout(t);t=setTimeout(run,250)};window.npAutoCon
 addEventListener('load',later);addEventListener('hashchange',later);document.addEventListener('change',e=>{if(e.target&&(e.target.id==='thSel'||e.target.id==='thGon'))later()});
 new MutationObserver(ms=>{if(ms.some(m=>m.type!=='attributes'||m.attributeName==='data-theme'||m.attributeName==='data-gon'||m.attributeName==='hidden'||m.attributeName==='class'))later()}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-theme','data-gon','hidden','class']});
 later()})();
-</script></body></html>
+</script><script>(()=>{const up=()=>document.querySelectorAll('#dock label.f').forEach(l=>{const i=l.querySelector('input[type=file]');l.classList.toggle('ok',!!(i&&i.files&&i.files.length))});document.addEventListener('change',e=>{if(e.target&&e.target.type==='file')setTimeout(up,50)});document.addEventListener('drop',()=>setTimeout(up,300));setInterval(up,2000);up()})();</script><script>(()=>{const NM={st:'Sao kê',dt:'Doanh thu',hd:'Hóa đơn bán hàng',fv:'Sổ chi tiết TG & TM',pt:'Phiếu thu AMIS',cn:'Công nợ 331',fe:'Chi tiền gửi đã nhập'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('#dock .zones > label.f').forEach(l=>{const k=l.dataset.k,b=l.querySelector('b'),t=(b&&b.textContent||'').trim(),ic=(t.match(/^\S+/)||[''])[0];
+ const d=document.createElement('details');d.className='fz';d.dataset.k=k;l.parentNode.insertBefore(d,l);
+ d.innerHTML='<summary><span class="ic">'+ic+'</span><span class="nm">'+esc(NM[k]||t)+'</span><span class="cnt z">0</span><span class="ar">▼</span></summary><div class="bd"></div>';
+ const bd=d.querySelector('.bd');bd.appendChild(l);const ul=document.createElement('ul');ul.className='fl';bd.appendChild(ul);
+ const inp=l.querySelector('input[type=file]'),up=()=>{const fs=[...(inp.files||[])],c=d.querySelector('.cnt');c.textContent=fs.length;c.classList.toggle('z',!fs.length);ul.innerHTML=fs.map(f=>'<li>📄 '+esc(f.name)+'</li>').join('')};
+ inp.addEventListener('change',()=>setTimeout(up,30));setInterval(up,1500);up()});
+document.querySelectorAll('#dock .zones .grp').forEach(g=>g.style.gridColumn='1/-1')})();</script><script>(()=>{const cb=document.getElementById('kqOn');if(cb){try{cb.checked=localStorage.getItem('np_kq')!=='0'}catch(e){}cb.onchange=()=>{try{localStorage.setItem('np_kq',cb.checked?'1':'0')}catch(e){}}}
+const toast=(t,w)=>{const d=document.createElement('div');d.className='npToast'+(w?' w':'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),w?7000:4500)};window.npToast=toast;
+const hdir=async()=>{try{const db=await new Promise((res,rej)=>{const r=indexedDB.open('np',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return await new Promise(res=>{const q=db.transaction('h').objectStore('h').get('dir');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}};
+window.npKQ=async(blob,fn)=>{if(!cb||!cb.checked)return false;const h=await hdir();if(!h||!h.getDirectoryHandle)return false;
+ let p='denied';try{p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'})}catch(e){}
+ if(p!=='granted'){toast('Chưa có quyền ghi vào thư mục “'+h.name+'” nên file được tải về như bình thường. Bấm 🔄 Quét lại ở Dữ liệu đầu vào để cấp quyền ghi.',1);return false}
+ try{const d=await h.getDirectoryHandle('_KET QUA',{create:true}),name=String(fn).replace(/[\\/:*?"<>|]/g,'-'),fh=await d.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(blob);await w.close();toast('✅ Đã lưu vào “'+h.name+'/_KET QUA/'+name+'”');return true}
+ catch(e){toast('Không lưu được vào thư mục ('+(e.message||e.name)+'), tải về như bình thường.',1);return false}}})();</script></body></html>
