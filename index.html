@@ -459,7 +459,7 @@ dien luc binh chanh=0300951119-022</textarea></div></div>
 <label class="f" data-k="cn"><b>📕 Chi tiết công nợ phải trả TK 331 (từ AMIS)</b><span class="fs" data-d="Để kiểm tra tiền thuê nhà trả cá nhân đã có NVK chi phí chưa">Để kiểm tra tiền thuê nhà trả cá nhân đã có NVK chi phí chưa</span><input type="file" id="nvkf" accept=".xlsx,.xls" multiple></label>
 <label class="f" data-k="fe"><b>📂 File Chi tiền gửi đã nhập (tuỳ chọn)</b><span class="fs" data-d="Để lấy số chứng từ cuối và bỏ qua phiếu đã có">Để lấy số chứng từ cuối và bỏ qua phiếu đã có</span><input type="file" id="fe" accept=".xlsx,.xls"></label>
 </div><div class="in" id="vStat" data-k="fv" style="margin:0 0 8px"></div><div class="in" id="info" data-k="info">Chưa có sao kê.</div>
-<p class="mut" data-k="gio" style="margin:0">Giờ chốt ca: <input type="number" id="gio" value="17" min="0" max="23"> h. Chuyển khoản ngày D = tiền bán lẻ vào tài khoản từ giờ này ngày D-1 đến giờ này ngày D (không tính lãi, chuyển nội bộ, nộp tiền mặt). Ngày chốt ca khác giờ: ghi ở mục <a href="#sk">Chuyển khoản theo ca → Ngoại lệ giờ chốt ca</a>.</p></div><input type="checkbox" id="t_day"><input type="checkbox" id="t_nb"><input type="checkbox" id="t_tm"><input type="checkbox" id="t_pc"><button id="go"></button><span id="n_tp"></span><input type="file" id="tp" multiple>
+<p class="mut" data-k="gio" style="margin:0">Giờ chốt ca: <input type="number" id="gio" value="17" min="0" max="23"> h. <label style="display:inline-flex;gap:4px;align-items:center;margin-left:8px"><input type="checkbox" id="skXong"> Sao kê hôm nay tải sau giờ chốt ca (tính luôn ca hôm nay dù điểm ít giao dịch)</label> Chuyển khoản ngày D = tiền bán lẻ vào tài khoản từ giờ này ngày D-1 đến giờ này ngày D (không tính lãi, chuyển nội bộ, nộp tiền mặt). Ngày chốt ca khác giờ: ghi ở mục <a href="#sk">Chuyển khoản theo ca → Ngoại lệ giờ chốt ca</a>.</p></div><input type="checkbox" id="t_day"><input type="checkbox" id="t_nb"><input type="checkbox" id="t_tm"><input type="checkbox" id="t_pc"><button id="go"></button><span id="n_tp"></span><input type="file" id="tp" multiple>
 <div id="outw"><div class="bar" style="justify-content:flex-start"><span class="mut" id="stt"></span></div><div id="out"></div></div></div>
 <p class="mut" style="max-width:1100px">🔒 Dữ liệu được xử lý ngay trên máy bạn, không gửi đi đâu.</p></main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -590,10 +590,10 @@ function setD(xml,row,val){const re=new RegExp('<c r="D'+row+'"([^>]*?)(?:/>|>[\
 function calcCK(sts,days,gio){const ck={},warn=[],G={};for(const s of sts){if(!s.ky||s.ky==='CTY')continue;(G[s.ky]??=[]).push(s)}
  for(const ky of Object.keys(G)){const g=G[ky].slice().sort((x,y)=>x.tu-y.tu),seen=new Set(),sales=[],iv=[];
   for(const s of g){for(const t of s.rows){const q=t.ref+'|'+t.req+'|'+t.credit+'|'+t.debit;if(seen.has(q))continue;seen.add(q);if(kind(t)==='BL')sales.push(t)}
-   const lo=Math.min(...s.rows.map(t=>t.req)),cn=new Date(s.den).getUTCDay()===0,hi0=(cn?s.den:s.den+DAY)-1e3,mx=Math.max(...s.rows.map(t=>t.req)),homNay=s.den>=dayOf(Date.now()+7*36e5),hi=homNay?Math.min(hi0,mx+6e4):hi0,L=iv[iv.length-1];if(cn)warn.push('Điểm '+ky+': sao kê chỉ tải đến Chủ nhật '+fd(s.den)+'. Tiền khách chuyển ngày Chủ nhật ngân hàng ghi sổ vào thứ Hai nên CHƯA có trong file này → ca của ngày '+fd(s.den)+' chưa tính. Tải lại sao kê đến thứ Hai.');if(L&&s.tu<=L[1]+2e3)L[1]=Math.max(L[1],hi);else iv.push([lo,hi])}
+   const lo=Math.min(...s.rows.map(t=>t.req)),cn=new Date(s.den).getUTCDay()===0,hi0=(cn?s.den:s.den+DAY)-1e3,mx=Math.max(...s.rows.map(t=>t.req)),homNay=s.den>=dayOf(Date.now()+7*36e5)&&!(document.getElementById('skXong')||{}).checked,hi=homNay?Math.min(hi0,mx+6e4):hi0,L=iv[iv.length-1];if(homNay&&hi<hi0)(G[ky].lt=Math.max(G[ky].lt||0,mx));if(cn)warn.push('Điểm '+ky+': sao kê chỉ tải đến Chủ nhật '+fd(s.den)+'. Tiền khách chuyển ngày Chủ nhật ngân hàng ghi sổ vào thứ Hai nên CHƯA có trong file này → ca của ngày '+fd(s.den)+' chưa tính. Tải lại sao kê đến thứ Hai.');if(L&&s.tu<=L[1]+2e3)L[1]=Math.max(L[1],hi);else iv.push([lo,hi])}
   const sk=[],ov=[];let pe=null,pd=null;for(const d of days){const[a,b]=NP.win(ky,d,gio);if(pd!=null&&d-pd===DAY&&Math.abs(a-pe)>1e3)ov.push(fd(d).slice(0,5)+(a<pe?' (chồng '+Math.round((pe-a)/36e5*10)/10+'h)':' (hở '+Math.round((a-pe)/36e5*10)/10+'h)'));pe=b;pd=d;if(!iv.some(([l,h])=>a>=l&&b<=h)){sk.push(d);continue}ck[ky+'|'+d]=sales.reduce((x,t)=>x+(t.req>=a&&t.req<b?t.credit:0),0)}
   if(ov.length)warn.push('Điểm '+ky+': giờ chốt ca không nối liền với ngày trước ở '+ov.slice(0,5).join(', ')+(ov.length>5?'…':'')+'. Kiểm tra lại ô ngoại lệ giờ chốt ca');
-  if(sk.length)warn.push('Điểm '+ky+': sao kê chưa phủ trọn ca của '+sk.length+' ngày ('+sk.slice(0,3).map(d=>fd(d).slice(0,5)).join(', ')+(sk.length>3?'…':'')+') nên không tính, giữ nguyên số cũ trong file')}
+  if(sk.length)warn.push('Điểm '+ky+': sao kê chưa phủ trọn ca của '+sk.length+' ngày ('+sk.slice(0,3).map(d=>fd(d).slice(0,5)).join(', ')+(sk.length>3?'…':'')+') nên không tính, giữ nguyên số cũ trong file'+(G[ky].lt&&sk.some(d=>d>=dayOf(G[ky].lt)-DAY)?'. Sao kê tải trong hôm nay, giao dịch cuối lúc '+(d=>pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' ngày '+pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1))(new Date(G[ky].lt))+' nên tool chưa chắc đã có đủ tiền đến giờ chốt ca. Nếu bạn tải sao kê SAU giờ chốt ca, tick ô "Sao kê hôm nay tải sau giờ chốt ca" ở trang Dữ liệu đầu vào rồi chạy lại':''))}
  return{ck,warn}}
 
 
@@ -1622,4 +1622,23 @@ wish(now,l,conTet);
 el.innerHTML=`<div class="r1">${chips.join('')}</div><div class="q">💛 ${Q[jd%Q.length]}</div>`;el.dataset.jd=jd}
 render();setInterval(()=>{const el=document.getElementById('daybar');const n=new Date();if(!el||n.getMinutes()===0||el.dataset.jd!=String(jdFromDate(n.getDate(),n.getMonth()+1,n.getFullYear())))render()},60000);
 })();
+</script><script>(()=>{/* Tự động đổi màu chữ cho nổi trên mọi giao diện */
+const P=s=>{const m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;const v=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return[v[0],v[1],v[2],v.length>3?v[3]:1]};
+const stops=s=>(s.match(/rgba?\([^)]+\)/g)||[]).map(P);
+const L=c=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const CR=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const mix=(top,bot)=>{const a=top[3];return[top[0]*a+bot[0]*(1-a),top[1]*a+bot[1]*(1-a),top[2]*a+bot[2]*(1-a),1]};
+function bgs(el){const layers=[];for(let e=el;e&&e.nodeType===1;e=e.parentElement){const cs=getComputedStyle(e);const gi=cs.backgroundImage;if(gi&&gi.includes('gradient')){const st=stops(gi).filter(Boolean);if(st.length){const av=[0,1,2,3].map(i=>st.reduce((x,c)=>x+c[i],0)/st.length);layers.push({c:av});if(av[3]>=.95)break}}const c=P(cs.backgroundColor);if(c&&c[3]>0){layers.push({c});if(c[3]>=.95)break}}
+ let res=[[255,255,255,1]];for(let i=layers.length-1;i>=0;i--){const l=layers[i];if(l.c)res=res.map(b=>mix(l.c,b));else{const n=[];for(const b of res)for(const g of l.g)n.push(mix(g,b));res=n}}return res}
+const DARK=[33,26,12,1],LIGHT=[255,255,255,1];
+function own(e){for(const n of e.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return true;return['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.tagName)}
+function run(){const root=document.body;if(!root)return;document.querySelectorAll('[data-ac]').forEach(e=>{e.style.removeProperty('color');e.removeAttribute('data-ac')});
+ const els=root.querySelectorAll('*');let n=0;for(const e of els){if(n>4000)break;if(!own(e)||e.closest('script,style,svg')||(e.tagName==='INPUT'&&/checkbox|radio|range|color|file/.test(e.type)))continue;if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')continue;n++;
+  const cs=getComputedStyle(e),fg=P(cs.color);if(!fg)continue;const B=bgs(e),fz=parseFloat(cs.fontSize),big=fz>=18.6||(fz>=14&&+cs.fontWeight>=700),need=big?3:4.5;
+  const f=B.map(b=>mix(fg,b)),cur=Math.min(...B.map((b,i)=>CR(f[i],b)));if(cur>=need)continue;
+  const d=Math.min(...B.map(b=>CR(DARK,b))),w=Math.min(...B.map(b=>CR(LIGHT,b)));const lt=L(fg)>.4,pick=lt?(w>=3||w>=d?'#ffffff':'#211a0c'):(d>=3||d>=w?'#211a0c':'#ffffff');e.style.setProperty('color',pick,'important');e.setAttribute('data-ac','1')}}
+let t=0;const later=()=>{clearTimeout(t);t=setTimeout(run,250)};window.npAutoContrast=run;
+addEventListener('load',later);addEventListener('hashchange',later);document.addEventListener('change',e=>{if(e.target&&(e.target.id==='thSel'||e.target.id==='thGon'))later()});
+new MutationObserver(ms=>{if(ms.some(m=>m.type!=='attributes'||m.attributeName==='data-theme'||m.attributeName==='data-gon'||m.attributeName==='hidden'||m.attributeName==='class'))later()}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-theme','data-gon','hidden','class']});
+later()})();
 </script></body></html>
