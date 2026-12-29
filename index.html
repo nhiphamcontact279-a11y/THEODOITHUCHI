@@ -371,7 +371,7 @@ html,body{color:var(--fg);background-color:#fff}
 
 <section class="pg" id="pg-home"><div class="slot"></div><div class="hd2"><i>✦</i>Chọn mục cần sử dụng</div><div class="tiles"><a class="tile p" href="#dulieu"><div class="ic">📂</div><div><h3>Dữ liệu đầu vào</h3><p>Chọn thư mục hoặc file sao kê,<br>doanh thu, sổ AMIS một lần.</p></div><span class="go">→</span></a><a class="tile p" href="#sk"><div class="ic">📈</div><div><h3>Chuyển khoản theo ca</h3><p>Tính chuyển khoản từng ca theo giờ chốt,<br>Điền sẵn vào file doanh thu điểm.</p></div><span class="go">→</span></a><a class="tile b" href="#tg"><div class="ic">🏦</div><div><h3>Thu tiền gửi</h3><p>Lập phiếu thu tiền gửi từ sao kê,<br>Tự đánh số theo từng tài khoản.</p></div><span class="go">→</span></a><a class="tile p" href="#nb"><div class="ic">🔁</div><div><h3>Chuyển khoản nội bộ</h3><p>Tự nhận diện lệnh chuyển nội bộ,<br>Đối chiếu sao kê, Xuất phiếu chuyển tiền nội bộ.</p></div><span class="go">→</span></a><a class="tile b" href="#unc"><div class="ic">📤</div><div><h3>Phiếu chi tiền gửi (UNC)</h3><p>Gộp lương, phí ngân hàng,<br>Gắn mã nhà cung cấp, nhân viên.</p></div><span class="go">→</span></a><a class="tile p" href="#tm"><div class="ic">💵</div><div><h3>Phiếu thu tiền mặt</h3><p>Kèm số hóa đơn,<br>Chỉ dựa vào file doanh thu, không cần sao kê.</p></div><span class="go">→</span></a><a class="tile b" href="#pc"><div class="ic">🧾</div><div><h3>Phiếu chi tiền mặt</h3><p>Nộp tiền mặt vào ngân hàng.</p></div><span class="go">→</span></a><a class="tile v" href="#bc"><div class="ic">📊</div><div><h3>Báo cáo – Thống kê</h3><p>Tổng thu – chi từng ngày, theo điểm,<br>Kiểm tra chênh lệch.</p></div><span class="go">→</span></a><a class="tile p" href="#tk"><div class="ic">📑</div><div><h3>Tổng hợp sao kê</h3><p>Số dư đầu kỳ, thu, chi,<br>số dư cuối kỳ từng tài khoản.</p></div><span class="go">→</span></a><a class="tile p" href="#ht"><div class="ic">🔍</div><div><h3>Đối chiếu sao kê – AMIS</h3><p>So sao kê, báo cáo điểm với sổ AMIS,<br>biết nghiệp vụ nào chưa vào sổ.</p></div><span class="go">→</span></a><a class="tile p" href="#dulieu" onclick="setTimeout(()=>{const e=document.getElementById('gsn_card');if(e)e.scrollIntoView({behavior:'smooth'})},300)"><div class="ic">🗓</div><div><h3>Tạo sheet tháng mới</h3><p>Tạo sẵn file Google Sheet<br>CÁC ĐIỂM KINH DOANH tháng sau.</p></div><span class="go">→</span></a><a class="tile b" href="#bk"><div class="ic">📋</div><div><h3>Bảng kê</h3><p>Lưu trữ sao kê, doanh thu, hóa đơn,<br>Lập, in bảng kê theo kỳ, BC doanh thu.</p></div><span class="go">→</span></a></div></section>
 <section class="pg" id="pg-dulieu" hidden><p class="s">Chọn thư mục hoặc từng file một lần ở đây. Các trang khác tự dùng lại, không cần chọn lại. <a href="#home">← Về Trang chủ</a></p><div class="slot"></div><div class="c" id="gsn_card" style="border:2px solid #b7e4c7;background:linear-gradient(180deg,#f0fdf4,#fff)"><h2 style="margin:0 0 6px">🗓 Tạo Google Sheet tháng mới</h2><p class="s" style="margin:0 0 8px">Chép file <b>CÁC ĐIỂM KINH DOANH SG / CT</b> của tháng trước thành file tháng mới: đổi tên, đổi ngày, xóa số liệu cũ, giữ công thức và định dạng. Dùng chung địa chỉ Apps Script và mật khẩu ở mục <b>③</b> bên dưới (cần dán mã Apps Script mới).</p>
-<div class="bar" style="flex-wrap:wrap;gap:10px;align-items:center"><label>Tháng cần tạo <select id="gs_nm"></select></label><button type="button" id="gs_new">🗓 Tạo file tháng này</button></div><div id="gs_new_out"></div></div><details class="c" id="rn_card"><summary><b>✏️ Đổi tên file sao kê cho đúng quy ước</b> <span class="mut">(bấm để mở)</span></summary><div id="rn"></div></details><details class="c" id="gs_card"><summary><b>③ Tự động ghi chuyển khoản lên Google Sheet</b> <span class="mut">(bấm để mở)</span></summary><p class="s">Khi bạn chọn hoặc tải sao kê lên, trang tự tính chuyển khoản theo ngày (khung 17h và ngoại lệ giờ chốt ca) rồi ghi vào cột Chuyển khoản của file Google Sheet <b>CÁC ĐIỂM KINH DOANH CT / SG Txx.yyyy</b> đúng ngày, đúng điểm. Cần dán đoạn mã Apps Script bên dưới vào Google một lần.</p>
+<div class="bar" style="flex-wrap:wrap;gap:10px;align-items:center"><label>Tháng cần tạo <select id="gs_nm"></select></label><button type="button" id="gs_new">🗓 Tạo file tháng này</button><button type="button" id="gs_cb" title="Tô đỏ chỗ bất thường và ghi lý do ở cột I">🔴 Gắn cảnh báo đỏ</button></div><div id="gs_new_out"></div></div><details class="c" id="rn_card"><summary><b>✏️ Đổi tên file sao kê cho đúng quy ước</b> <span class="mut">(bấm để mở)</span></summary><div id="rn"></div></details><details class="c" id="gs_card"><summary><b>③ Tự động ghi chuyển khoản lên Google Sheet</b> <span class="mut">(bấm để mở)</span></summary><p class="s">Khi bạn chọn hoặc tải sao kê lên, trang tự tính chuyển khoản theo ngày (khung 17h và ngoại lệ giờ chốt ca) rồi ghi vào cột Chuyển khoản của file Google Sheet <b>CÁC ĐIỂM KINH DOANH CT / SG Txx.yyyy</b> đúng ngày, đúng điểm. Cần dán đoạn mã Apps Script bên dưới vào Google một lần.</p>
 <div class="bar" style="flex-wrap:wrap;gap:10px"><label>Địa chỉ Apps Script <input type="text" id="gs_url" placeholder="https://script.google.com/macros/s/…/exec" style="width:340px"></label><label>Mật khẩu <input type="text" id="gs_key" style="width:140px"></label></div>
 <div class="bar" style="flex-wrap:wrap;gap:14px"><label><input type="checkbox" id="gs_auto"> Tự gửi khi chọn sao kê</label><label><input type="checkbox" id="gs_over"> Ghi đè cả ô đã có số</label><button type="button" id="gs_go">📤 Gửi lên Google Sheet ngay</button></div>
 <p class="s" id="gs_st" style="margin:6px 0"></p><div id="gs_out"></div>
@@ -390,6 +390,7 @@ function doPost(e) {
     const p = JSON.parse(e.postData.contents);
     if (p.key !== MAT_KHAU) return out_({ ok: false, error: 'Sai mật khẩu' });
     if (p.action === 'taoThang') return out_(taoThang_(+p.mm, +p.yy, !!p.xem));
+    if (p.action === 'canhBao') return out_(canhBaoThang_(+p.mm, +p.yy));
     lock.waitLock(30000);
     const books = {}, maps = {}, res = { ok: true, written: 0, same: 0, skipped: [], missing: [] };
     for (const it of p.items) {
@@ -450,6 +451,7 @@ function taoThang_(mm, yy, chiXem) {
     const copy = src.makeCopy(tenMoi, folder), bk = SpreadsheetApp.open(copy), tz = bk.getSpreadsheetTimeZone();
     r.url = bk.getUrl(); r.sheets = 0;
     bk.getSheets().forEach(function (sh) { if (lamSheet_(sh, mm, yy, pm, py, soNgay, tz)) r.sheets++; });
+    bk.getSheets().forEach(function (sh) { try { canhBaoSheet_(sh); } catch (e) { } });
     SpreadsheetApp.flush(); r.trangThai = 'da_tao'; res.files.push(r);
   }
   return res;
@@ -485,6 +487,64 @@ function lamSheet_(sh, mm, yy, pm, py, soNgay, tz) {
       re.forEach(function (p) { s = s.replace(p[0], p[1]); }); if (s !== hv[i][c]) { sh.getRange(i + 1, c + 1).setValue(s.replace(/(THÁNG|Tháng|tháng|T) (\d\d)/g, function (m, a, b2) { return (a === 'T' ? 'T' : a + ' ') + b2; })); doi = true; }
     }
   }
+  return true;
+}
+
+// ===== CẢNH BÁO ĐỎ: tô đỏ chỗ bất thường + cột I ghi lý do =====
+// Chạy tay hàm themCanhBao() để gắn cho file tháng này và tháng sau; file tạo bằng taoThang_ được gắn sẵn.
+function themCanhBao() { const d = new Date(), r = []; for (let k = 0; k &lt;= 1; k++) { const x = new Date(d.getFullYear(), d.getMonth() + k, 1); r.push(canhBaoThang_(x.getMonth() + 1, x.getFullYear())); } return r; }
+function canhBaoThang_(mm, yy) {
+  const pad = function (n) { return (n &lt; 10 ? '0' : '') + n; }, res = { ok: true, mm: pad(mm), yy: String(yy), files: [] };
+  for (const region of ['SG', 'CT']) {
+    const ten = TEN_FILE[region].replace('{MM}', pad(mm)).replace('{YYYY}', yy), it = DriveApp.getFilesByName(ten);
+    if (!it.hasNext()) { res.files.push({ ten: ten, trangThai: 'khong_thay' }); continue; }
+    const bk = SpreadsheetApp.open(it.next()); let n = 0; bk.getSheets().forEach(function (sh) { if (canhBaoSheet_(sh)) n++; });
+    res.files.push({ ten: ten, trangThai: 'da_gan', sheets: n, url: bk.getUrl() });
+  }
+  return res;
+}
+function canhBaoSheet_(sh) {
+  const RED = '#f8d7da', DRED = '#b42318', mk = function (f, rg, bg, bold) { const b = SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(f).setRanges(rg).setFontColor(DRED); if (bg) b.setBackground(bg); if (bold) b.setBold(true); return b.build(); };
+  // bỏ quy tắc cảnh báo cũ do VALA gắn (nhận biết qua màu) rồi gắn lại
+  const keep = sh.getConditionalFormatRules().filter(function (r) { const bc = r.getBooleanCondition(); return !(bc &amp;&amp; bc.getFontColorObject &amp;&amp; bc.getFontColorObject() &amp;&amp; String(bc.getFontColorObject().asRgbColor().asHexString()).toLowerCase() === DRED); });
+  const title = String(sh.getRange('A2').getValue());
+  if (/^DOANH THU .* NGÀY/i.test(title)) { // sheet TỔNG HỢP
+    const last = sh.getLastRow(); let tot = 0; for (let r = 5; r &lt;= last; r++) if (/TỔNG/i.test(String(sh.getRange(r, 1).getValue()))) { tot = r; break; }
+    if (!tot) return false;
+    const rg = sh.getRange(5, 3, tot - 5, 3);
+    sh.setConditionalFormatRules(keep.concat([
+      mk('=AND($C$2&lt;&gt;"",$C$2&lt;=TODAY(),C5="")', [rg], RED),
+      mk('=AND($C5&lt;&gt;"",$D5&lt;&gt;"",$D5&gt;$C5)', [sh.getRange(5, 1, tot - 5, 5)], RED, true),
+      mk('=OR(C5&lt;0)', [rg], RED, true)
+    ]));
+    return true;
+  }
+  if (!/THEO DÕI DOANH THU/i.test(title)) return false;
+  // tìm vùng ngày (cột B) và dòng TỔNG
+  const vals = sh.getRange(1, 1, Math.min(sh.getLastRow(), 60), 2).getValues(); let r0 = 0, r1 = 0, tot = 0;
+  vals.forEach(function (v, i) { if (v[1] instanceof Date) { if (!r0) r0 = i + 1; r1 = i + 1; } if (/^TỔNG/i.test(String(v[0])) &amp;&amp; i + 1 &gt; r1) tot = tot || i + 1; });
+  if (!r0) return false;
+  const n = r1 - r0 + 1, R = function (c1, nc) { return sh.getRange(r0, c1, n, nc || 1); }, a = '$C$' + r0 + ':$C$' + r1, B = '$B' + r0, C = '$C' + r0, D = '$D' + r0;
+  const rules = [
+    mk('=AND(' + C + '&lt;&gt;"",' + D + '&lt;&gt;"",' + D + '&gt;' + C + ')', [R(1, 5)], RED, true),                       // CK lớn hơn doanh thu → tiền mặt âm
+    mk('=AND(' + B + '&lt;&gt;"",' + B + '&lt;TODAY(),' + C + '="")', [R(3)], RED),                                     // ngày đã qua chưa điền doanh thu
+    mk('=AND(' + B + '&lt;&gt;"",' + B + '&lt;TODAY(),N(' + C + ')&gt;0,' + D + '="")', [R(4)], RED),                     // có doanh thu, chưa có chuyển khoản
+    mk('=AND(' + C + '&lt;&gt;"",COUNT(' + a + ')&gt;=5,OR(' + C + '&gt;2*AVERAGE(' + a + '),' + C + '&lt;0.5*AVERAGE(' + a + ')))', [R(3)], RED, true), // doanh thu bất thường
+    mk('=OR(N(' + C + ')&lt;0,N(' + D + ')&lt;0)', [R(3, 2)], RED, true),                                           // số âm
+    mk('=AND(' + B + '&lt;&gt;"",OR(COUNTIF($B$' + r0 + ':$B$' + r1 + ',' + B + ')&gt;1,MONTH(' + B + ')&lt;&gt;MONTH($B$' + r0 + ')))', [R(2)], RED, true) // ngày trùng / sai tháng
+  ];
+  if (tot) { // dòng TỔNG và dòng 3 phải bằng tổng thật của cả tháng
+    const tr = [sh.getRange(tot, 3, 1, 3)]; if (r0 &gt; 3) tr.push(sh.getRange(3, 3, 1, 3));
+    rules.push(mk('=ROUND(N(C' + tot + '),0)&lt;&gt;ROUND(SUM(C$' + r0 + ':C$' + r1 + '),0)', [sh.getRange(tot, 3, 1, 3)], RED, true));
+    if (r0 &gt; 3) rules.push(mk('=ROUND(N(C3),0)&lt;&gt;ROUND(SUM(C$' + r0 + ':C$' + r1 + '),0)', [sh.getRange(3, 3, 1, 3)], RED, true));
+  }
+  sh.setConditionalFormatRules(keep.concat(rules));
+  // cột I: ghi lý do cảnh báo
+  const I = 9; sh.getRange(r0 - 1, I).setValue('⚠ CẢNH BÁO').setFontWeight('bold').setFontColor(DRED);
+  const fs = []; for (let r = r0; r &lt;= r1; r++) fs.push(['=IF($B' + r + '="","",TEXTJOIN(" · ",TRUE,IF(AND($C' + r + '&lt;&gt;"",$D' + r + '&lt;&gt;"",$D' + r + '&gt;$C' + r + '),"CK lớn hơn doanh thu",""),IF(AND($B' + r + '&lt;TODAY(),$C' + r + '=""),"Chưa điền doanh thu",""),IF(AND($B' + r + '&lt;TODAY(),N($C' + r + ')&gt;0,$D' + r + '=""),"Chưa có chuyển khoản",""),IF(AND($C' + r + '&lt;&gt;"",COUNT(' + a + ')&gt;=5,OR($C' + r + '&gt;2*AVERAGE(' + a + '),$C' + r + '&lt;0.5*AVERAGE(' + a + '))),"Doanh thu bất thường",""),IF(OR(N($C' + r + ')&lt;0,N($D' + r + ')&lt;0),"Số âm","")))']);
+  sh.getRange(r0, I, n, 1).setFormulas(fs).setFontColor(DRED).setFontWeight('bold');
+  if (tot) sh.getRange(tot, I).setFormula('=IF(OR(ROUND(N(C' + tot + '),0)&lt;&gt;ROUND(SUM(C' + r0 + ':C' + r1 + '),0),ROUND(N(D' + tot + '),0)&lt;&gt;ROUND(SUM(D' + r0 + ':D' + r1 + '),0)),"Dòng TỔNG không cộng đủ cả tháng – kiểm tra công thức","")').setFontColor(DRED).setFontWeight('bold');
+  sh.setColumnWidth(I, 260);
   return true;
 }
 </textarea></details></details>
@@ -757,6 +817,11 @@ const gsMsg=(t,c)=>{const e=$('gs_st');if(e){e.textContent=t;e.className='s '+(c
   try{j=await run({action:'taoThang',mm,yy})}catch(e){o.insertAdjacentHTML('beforeend','<div class="msg w">Có thể đã tạo nhưng không đọc được phản hồi – mở Google Drive kiểm tra.</div>');return}
   if(!j||!j.ok){o.insertAdjacentHTML('beforeend','<div class="msg w">Google báo lỗi: '+esc((j&&j.error)||'không rõ')+'</div>');return}
   o.innerHTML='<div class="msg ok"><ul style="margin:4px 0 4px 18px">'+j.files.map(f=>'<li><b>'+esc(f.ten)+'</b> – '+(TT[f.trangThai]||f.trangThai)+(f.url?' · <a href="'+esc(f.url)+'" target="_blank" rel="noopener">mở file</a> · '+f.sheets+' sheet đã đổi ngày':'')+'</li>').join('')+'</ul></div>'}})();
+(function(){const b=document.getElementById('gs_cb');if(!b)return;b.onclick=async()=>{const c=gsGet(),o=document.getElementById('gs_new_out'),sel=document.getElementById('gs_nm');if(!c.url){o.innerHTML='<div class="msg w">Chưa nhập địa chỉ Apps Script (mục ③).</div>';return}
+ const[mm,yy]=sel.value.split('/').map(Number);o.innerHTML='<div class="msg">Đang gắn cảnh báo đỏ vào file tháng '+String(mm).padStart(2,'0')+'/'+yy+'…</div>';
+ try{const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:c.key||'',action:'canhBao',mm,yy})});const j=await r.json();
+  if(!j||!j.ok||!j.files){o.innerHTML='<div class="msg w">Google báo lỗi: '+esc((j&&j.error)||'Apps Script chưa có mã mới – dán mã mới rồi Triển khai › Phiên bản mới')+'</div>';return}
+  o.innerHTML='<div class="msg ok"><ul style="margin:4px 0 4px 18px">'+j.files.map(f=>'<li><b>'+esc(f.ten)+'</b> – '+(f.trangThai==='da_gan'?'✔ đã gắn cảnh báo cho '+f.sheets+' sheet · <a href="'+esc(f.url)+'" target="_blank" rel="noopener">mở file</a>':'⚠ không thấy file')+'</li>').join('')+'</ul></div>'}catch(e){o.innerHTML='<div class="msg w">Không gọi được Apps Script: '+esc(e.message)+'</div>'}}})();
 let gsBusy=false;
 async function sheetSync(manual){const c=gsGet();if(!c.url){if(manual)gsMsg('Chưa nhập địa chỉ Apps Script.','w');return}if(gsBusy)return;
  const fs=[...$('st').files];if(!fs.length){if(manual)gsMsg('Chưa chọn sao kê ở mục Dữ liệu đầu vào.','w');return}

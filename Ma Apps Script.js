@@ -13,6 +13,7 @@ function doPost(e) {
     const p = JSON.parse(e.postData.contents);
     if (p.key !== MAT_KHAU) return out_({ ok: false, error: 'Sai mật khẩu' });
     if (p.action === 'taoThang') return out_(taoThang_(+p.mm, +p.yy, !!p.xem));
+    if (p.action === 'canhBao') return out_(canhBaoThang_(+p.mm, +p.yy));
     lock.waitLock(30000);
     const books = {}, maps = {}, res = { ok: true, written: 0, same: 0, skipped: [], missing: [] };
     for (const it of p.items) {
@@ -73,6 +74,7 @@ function taoThang_(mm, yy, chiXem) {
     const copy = src.makeCopy(tenMoi, folder), bk = SpreadsheetApp.open(copy), tz = bk.getSpreadsheetTimeZone();
     r.url = bk.getUrl(); r.sheets = 0;
     bk.getSheets().forEach(function (sh) { if (lamSheet_(sh, mm, yy, pm, py, soNgay, tz)) r.sheets++; });
+    bk.getSheets().forEach(function (sh) { try { canhBaoSheet_(sh); } catch (e) { } });
     SpreadsheetApp.flush(); r.trangThai = 'da_tao'; res.files.push(r);
   }
   return res;
@@ -108,5 +110,63 @@ function lamSheet_(sh, mm, yy, pm, py, soNgay, tz) {
       re.forEach(function (p) { s = s.replace(p[0], p[1]); }); if (s !== hv[i][c]) { sh.getRange(i + 1, c + 1).setValue(s.replace(/(THÁNG|Tháng|tháng|T) (\d\d)/g, function (m, a, b2) { return (a === 'T' ? 'T' : a + ' ') + b2; })); doi = true; }
     }
   }
+  return true;
+}
+
+// ===== CẢNH BÁO ĐỎ: tô đỏ chỗ bất thường + cột I ghi lý do =====
+// Chạy tay hàm themCanhBao() để gắn cho file tháng này và tháng sau; file tạo bằng taoThang_ được gắn sẵn.
+function themCanhBao() { const d = new Date(), r = []; for (let k = 0; k <= 1; k++) { const x = new Date(d.getFullYear(), d.getMonth() + k, 1); r.push(canhBaoThang_(x.getMonth() + 1, x.getFullYear())); } return r; }
+function canhBaoThang_(mm, yy) {
+  const pad = function (n) { return (n < 10 ? '0' : '') + n; }, res = { ok: true, mm: pad(mm), yy: String(yy), files: [] };
+  for (const region of ['SG', 'CT']) {
+    const ten = TEN_FILE[region].replace('{MM}', pad(mm)).replace('{YYYY}', yy), it = DriveApp.getFilesByName(ten);
+    if (!it.hasNext()) { res.files.push({ ten: ten, trangThai: 'khong_thay' }); continue; }
+    const bk = SpreadsheetApp.open(it.next()); let n = 0; bk.getSheets().forEach(function (sh) { if (canhBaoSheet_(sh)) n++; });
+    res.files.push({ ten: ten, trangThai: 'da_gan', sheets: n, url: bk.getUrl() });
+  }
+  return res;
+}
+function canhBaoSheet_(sh) {
+  const RED = '#f8d7da', DRED = '#b42318', mk = function (f, rg, bg, bold) { const b = SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(f).setRanges(rg).setFontColor(DRED); if (bg) b.setBackground(bg); if (bold) b.setBold(true); return b.build(); };
+  // bỏ quy tắc cảnh báo cũ do VALA gắn (nhận biết qua màu) rồi gắn lại
+  const keep = sh.getConditionalFormatRules().filter(function (r) { const bc = r.getBooleanCondition(); return !(bc && bc.getFontColorObject && bc.getFontColorObject() && String(bc.getFontColorObject().asRgbColor().asHexString()).toLowerCase() === DRED); });
+  const title = String(sh.getRange('A2').getValue());
+  if (/^DOANH THU .* NGÀY/i.test(title)) { // sheet TỔNG HỢP
+    const last = sh.getLastRow(); let tot = 0; for (let r = 5; r <= last; r++) if (/TỔNG/i.test(String(sh.getRange(r, 1).getValue()))) { tot = r; break; }
+    if (!tot) return false;
+    const rg = sh.getRange(5, 3, tot - 5, 3);
+    sh.setConditionalFormatRules(keep.concat([
+      mk('=AND($C$2<>"",$C$2<=TODAY(),C5="")', [rg], RED),
+      mk('=AND($C5<>"",$D5<>"",$D5>$C5)', [sh.getRange(5, 1, tot - 5, 5)], RED, true),
+      mk('=OR(C5<0)', [rg], RED, true)
+    ]));
+    return true;
+  }
+  if (!/THEO DÕI DOANH THU/i.test(title)) return false;
+  // tìm vùng ngày (cột B) và dòng TỔNG
+  const vals = sh.getRange(1, 1, Math.min(sh.getLastRow(), 60), 2).getValues(); let r0 = 0, r1 = 0, tot = 0;
+  vals.forEach(function (v, i) { if (v[1] instanceof Date) { if (!r0) r0 = i + 1; r1 = i + 1; } if (/^TỔNG/i.test(String(v[0])) && i + 1 > r1) tot = tot || i + 1; });
+  if (!r0) return false;
+  const n = r1 - r0 + 1, R = function (c1, nc) { return sh.getRange(r0, c1, n, nc || 1); }, a = '$C$' + r0 + ':$C$' + r1, B = '$B' + r0, C = '$C' + r0, D = '$D' + r0;
+  const rules = [
+    mk('=AND(' + C + '<>"",' + D + '<>"",' + D + '>' + C + ')', [R(1, 5)], RED, true),                       // CK lớn hơn doanh thu → tiền mặt âm
+    mk('=AND(' + B + '<>"",' + B + '<TODAY(),' + C + '="")', [R(3)], RED),                                     // ngày đã qua chưa điền doanh thu
+    mk('=AND(' + B + '<>"",' + B + '<TODAY(),N(' + C + ')>0,' + D + '="")', [R(4)], RED),                     // có doanh thu, chưa có chuyển khoản
+    mk('=AND(' + C + '<>"",COUNT(' + a + ')>=5,OR(' + C + '>2*AVERAGE(' + a + '),' + C + '<0.5*AVERAGE(' + a + ')))', [R(3)], RED, true), // doanh thu bất thường
+    mk('=OR(N(' + C + ')<0,N(' + D + ')<0)', [R(3, 2)], RED, true),                                           // số âm
+    mk('=AND(' + B + '<>"",OR(COUNTIF($B$' + r0 + ':$B$' + r1 + ',' + B + ')>1,MONTH(' + B + ')<>MONTH($B$' + r0 + ')))', [R(2)], RED, true) // ngày trùng / sai tháng
+  ];
+  if (tot) { // dòng TỔNG và dòng 3 phải bằng tổng thật của cả tháng
+    const tr = [sh.getRange(tot, 3, 1, 3)]; if (r0 > 3) tr.push(sh.getRange(3, 3, 1, 3));
+    rules.push(mk('=ROUND(N(C' + tot + '),0)<>ROUND(SUM(C$' + r0 + ':C$' + r1 + '),0)', [sh.getRange(tot, 3, 1, 3)], RED, true));
+    if (r0 > 3) rules.push(mk('=ROUND(N(C3),0)<>ROUND(SUM(C$' + r0 + ':C$' + r1 + '),0)', [sh.getRange(3, 3, 1, 3)], RED, true));
+  }
+  sh.setConditionalFormatRules(keep.concat(rules));
+  // cột I: ghi lý do cảnh báo
+  const I = 9; sh.getRange(r0 - 1, I).setValue('⚠ CẢNH BÁO').setFontWeight('bold').setFontColor(DRED);
+  const fs = []; for (let r = r0; r <= r1; r++) fs.push(['=IF($B' + r + '="","",TEXTJOIN(" · ",TRUE,IF(AND($C' + r + '<>"",$D' + r + '<>"",$D' + r + '>$C' + r + '),"CK lớn hơn doanh thu",""),IF(AND($B' + r + '<TODAY(),$C' + r + '=""),"Chưa điền doanh thu",""),IF(AND($B' + r + '<TODAY(),N($C' + r + ')>0,$D' + r + '=""),"Chưa có chuyển khoản",""),IF(AND($C' + r + '<>"",COUNT(' + a + ')>=5,OR($C' + r + '>2*AVERAGE(' + a + '),$C' + r + '<0.5*AVERAGE(' + a + '))),"Doanh thu bất thường",""),IF(OR(N($C' + r + ')<0,N($D' + r + ')<0),"Số âm","")))']);
+  sh.getRange(r0, I, n, 1).setFormulas(fs).setFontColor(DRED).setFontWeight('bold');
+  if (tot) sh.getRange(tot, I).setFormula('=IF(OR(ROUND(N(C' + tot + '),0)<>ROUND(SUM(C' + r0 + ':C' + r1 + '),0),ROUND(N(D' + tot + '),0)<>ROUND(SUM(D' + r0 + ':D' + r1 + '),0)),"Dòng TỔNG không cộng đủ cả tháng – kiểm tra công thức","")').setFontColor(DRED).setFontWeight('bold');
+  sh.setColumnWidth(I, 260);
   return true;
 }
