@@ -1900,10 +1900,10 @@ window.npKQ=async(blob,fn)=>{if(!cb||!cb.checked)return false;const h=await hdir
  async function run(){const fs=[...($('st').files||[])],s=fs.map(f=>f.name+f.size+f.lastModified).join('|')+'|'+(($('gio')||{}).value||17);if(s===sig||busy)return;sig=s;
   if(!fs.length){box.innerHTML='';return}if(!window.NPBK||typeof XLSX==='undefined'){sig='';return}
   busy=true;try{const gio=+(($('gio')||{}).value||17),A={};
-   for(const f of fs){let st=null;try{st=await NPBK.readSt(f)}catch(e){}if(!st)continue;const k=st.so;const a=A[k]??=(A[k]={so:st.so,ky:st.ky||'',den:st.den,last:0});a.den=Math.max(a.den,st.den);for(const t of st.rows){const x=Math.max(t.req||0,0);if(x>a.last)a.last=x}}
+   for(const f of fs){let st=null;try{st=await NPBK.readSt(f)}catch(e){}if(!st)continue;const k=st.so;const a=A[k]??=(A[k]={so:st.so,ky:st.ky||'',den:st.den,last:0});a.den=Math.max(a.den,st.den);for(const t of st.rows){const x=t.req||0;if(x>=st.den+DAY||/tra lai|tien lai|interest/i.test(t.desc||''))continue;if(x>a.last)a.last=x}}
    const L=Object.values(A).sort((x,y)=>x.last-y.last);if(!L.length){box.innerHTML='';return}
    let bad=0;const rows=L.map(a=>{const lastDay=a.last-a.last%DAY,hh=new Date(a.last).getUTCHours()+new Date(a.last).getUTCMinutes()/60;let st,cls='';
-    if(a.den>lastDay){st='Ngày '+fd(a.den)+' ('+dw(a.den)+') chưa có giao dịch nào – giao dịch cuối là ngày '+fd(a.last)+'. Kiểm tra lại đã tải sao kê mới nhất chưa.';cls='w';bad++}
+    if(!a.last){st='Không thấy giao dịch nào trong sao kê.';cls='w';bad++}else if(a.den>lastDay){st='Ngày '+fd(a.den)+' ('+dw(a.den)+') chưa có giao dịch nào – giao dịch cuối là ngày '+fd(a.last)+'. Kiểm tra lại đã tải sao kê mới nhất chưa.';cls='w';bad++}
     else if(hh<gio){st='Mới có đến '+fh(a.last)+' ngày '+fd(a.last)+', CHƯA tới giờ chốt '+gio+'h → ca ngày '+fd(a.last)+' chưa đủ tiền chuyển khoản.';cls='w';bad++}
     else st='Đã qua giờ chốt '+gio+'h – ca ngày '+fd(a.last)+' đủ.';
     return '<tr style="'+(cls?'color:#b42318;background:#fdecec;font-weight:600':'')+'"><td>'+esc(a.ky||'(chưa khai báo)')+'</td><td>'+esc(a.so)+'</td><td>'+fd(a.den)+' ('+dw(a.den)+')</td><td><b>'+fh(a.last)+'</b> '+fd(a.last)+'</td><td>'+(cls?'⚠ ':'✓ ')+st+'</td></tr>'}).join('');
