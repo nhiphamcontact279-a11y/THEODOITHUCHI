@@ -1892,4 +1892,25 @@ window.npKQ=async(blob,fn)=>{if(!cb||!cb.checked)return false;const h=await hdir
  let p='denied';try{p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'})}catch(e){}
  if(p!=='granted'){toast('Chưa có quyền ghi vào thư mục “'+h.name+'” nên file được tải về như bình thường. Bấm 🔄 Quét lại ở Dữ liệu đầu vào để cấp quyền ghi.',1);return false}
  try{const d=await h.getDirectoryHandle('_KET QUA',{create:true}),name=String(fn).replace(/[\\/:*?"<>|]/g,'-'),fh=await d.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(blob);await w.close();toast('✅ Đã lưu vào “'+h.name+'/_KET QUA/'+name+'”');return true}
- catch(e){toast('Không lưu được vào thư mục ('+(e.message||e.name)+'), tải về như bình thường.',1);return false}}})();</script></body></html>
+ catch(e){toast('Không lưu được vào thư mục ('+(e.message||e.name)+'), tải về như bình thường.',1);return false}}})();</script><script>/* Cảnh báo: sao kê hiện có đến mấy giờ */
+(function(){const $=id=>document.getElementById(id),DAY=864e5,pad=n=>String(n).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const fd=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)},fh=t=>{const d=new Date(t);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())},dw=t=>['CN','T2','T3','T4','T5','T6','T7'][new Date(t).getUTCDay()];
+ const box=document.createElement('div');box.id='skGio';box.style.margin='8px 0';const inf=$('info');if(!inf)return;inf.insertAdjacentElement('afterend',box);
+ let sig='',busy=false;
+ async function run(){const fs=[...($('st').files||[])],s=fs.map(f=>f.name+f.size+f.lastModified).join('|')+'|'+(($('gio')||{}).value||17);if(s===sig||busy)return;sig=s;
+  if(!fs.length){box.innerHTML='';return}if(!window.NPBK||typeof XLSX==='undefined'){sig='';return}
+  busy=true;try{const gio=+(($('gio')||{}).value||17),A={};
+   for(const f of fs){let st=null;try{st=await NPBK.readSt(f)}catch(e){}if(!st)continue;const k=st.so;const a=A[k]??=(A[k]={so:st.so,ky:st.ky||'',den:st.den,last:0});a.den=Math.max(a.den,st.den);for(const t of st.rows){const x=Math.max(t.req||0,0);if(x>a.last)a.last=x}}
+   const L=Object.values(A).sort((x,y)=>x.last-y.last);if(!L.length){box.innerHTML='';return}
+   let bad=0;const rows=L.map(a=>{const lastDay=a.last-a.last%DAY,hh=new Date(a.last).getUTCHours()+new Date(a.last).getUTCMinutes()/60;let st,cls='';
+    if(a.den>lastDay){st='Ngày '+fd(a.den)+' ('+dw(a.den)+') chưa có giao dịch nào – giao dịch cuối là ngày '+fd(a.last)+'. Kiểm tra lại đã tải sao kê mới nhất chưa.';cls='w';bad++}
+    else if(hh<gio){st='Mới có đến '+fh(a.last)+' ngày '+fd(a.last)+', CHƯA tới giờ chốt '+gio+'h → ca ngày '+fd(a.last)+' chưa đủ tiền chuyển khoản.';cls='w';bad++}
+    else st='Đã qua giờ chốt '+gio+'h – ca ngày '+fd(a.last)+' đủ.';
+    return '<tr style="'+(cls?'color:#b42318;background:#fdecec;font-weight:600':'')+'"><td>'+esc(a.ky||'(chưa khai báo)')+'</td><td>'+esc(a.so)+'</td><td>'+fd(a.den)+' ('+dw(a.den)+')</td><td><b>'+fh(a.last)+'</b> '+fd(a.last)+'</td><td>'+(cls?'⚠ ':'✓ ')+st+'</td></tr>'}).join('');
+   const minA=L[0];
+   box.innerHTML='<div class="msg'+(bad?' w':'')+'" style="'+(bad?'color:#b42318;font-weight:700':'')+'">⏰ Sao kê hiện có đến: <b>'+fh(minA.last)+' ngày '+fd(minA.last)+'</b> (tài khoản sớm nhất'+(minA.ky?' – điểm '+esc(minA.ky):'')+')'+(bad?'. '+bad+' tài khoản chưa tới giờ chốt '+gio+'h hoặc thiếu ngày – tải lại sao kê sau giờ chốt.':'. Tất cả tài khoản đã qua giờ chốt '+gio+'h.')+'</div>'
+    +'<details'+(bad?' open':'')+'><summary><b>Giờ giao dịch cuối của từng tài khoản</b></summary><div class="sc"><table class="l"><tr><th>Điểm</th><th>Tài khoản</th><th>Sao kê đến ngày</th><th>Giao dịch cuối</th><th>Tình trạng</th></tr>'+rows+'</table></div><p class="mut" style="margin:4px 0 0">Giờ lấy theo giao dịch cuối cùng có trong file. Điểm có ngoại lệ giờ chốt ca thì so với giờ ghi ở mục Ngoại lệ.</p></details>'}
+  catch(e){box.innerHTML=''}finally{busy=false}}
+ $('st').addEventListener('change',()=>setTimeout(run,300));const g=$('gio');if(g)g.addEventListener('change',()=>{sig='';run()});setInterval(run,2500);setTimeout(run,800)})();
+</script>
+</body></html>
